@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calculadora de intereses</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--gold:#C9A24B;--gold-soft:#E6D3A1;--paper:#F6F4EF;--ink:#16202E;--muted:#5A6678;--line:#DDD8CC;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.desc{color:var(--muted);font-size:15px;margin:0 0 18px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
+label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--navy);margin-bottom:6px}
+label small{font-weight:400;color:var(--muted)}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.acciones{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+.acciones input,.acciones button{font:inherit;font-weight:600;font-size:15px;padding:11px 20px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.b-pri{background:var(--navy);color:#fff;border:1.5px solid var(--navy)}
+.b-pri:hover{background:#132B4D}
+.b-sec{background:var(--gold);color:var(--navy);border:1.5px solid var(--gold)}
+.b-sec:hover{background:var(--gold-soft)}
+.b-cla{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.nota{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+.nota a{color:var(--navy)}
+
+/* Resultado: mismo contenido que la ventana de ARCA, con el estilo de la página */
+#resultado{margin-top:24px}
+#resultado:empty{display:none}
+#resultado .marco{border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px;overflow-x:auto}
+#resultado table{width:100% !important;border-collapse:collapse;border-color:var(--line) !important;font-variant-numeric:tabular-nums}
+#resultado font{font-family:inherit !important;font-size:15px !important;color:inherit !important}
+#resultado td,#resultado th{background:#fff !important;border-color:var(--line) !important;padding:6px 8px}
+#resultado th{background:#F1EDE3 !important;color:var(--navy);font-weight:600}
+#resultado td[bgcolor="#D2D7EC"]{background:#F6F2E8 !important}
+#resultado td[bgcolor="#E6E8F4"]{background:#FBFAF6 !important}
+#resultado table table td{border:0 !important;padding:2px 10px 2px 0;background:transparent !important}
+#resultado center{display:inline}
+#resultado .imprimir{margin-top:12px;text-align:right}
+#resultado .imprimir button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+
+/* Evolución de tasas */
+.tabla-tasas{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tabla-tasas table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tabla-tasas th,.tabla-tasas td{border-bottom:1px solid var(--line);padding:7px 10px;white-space:nowrap}
+.tabla-tasas th{background:#F1EDE3;color:var(--navy);font-weight:600;text-align:center}
+.tabla-tasas td[id^=tdreg]{white-space:normal;vertical-align:top;background:#FBFAF6;font-size:13px;color:var(--navy);width:90px}
+@media print{.acciones,.nota,.desc,form,.imprimir{display:none !important}}
+</style>
+<script>
+// Qué calculadora mostrar: resar | puni | comb | tasas
+var TIPO = (new URLSearchParams(location.search).get("tipo") || "resar");
+if (["resar","puni","comb","tasas"].indexOf(TIPO) < 0) TIPO = "resar";
+var ARCHIVO = {resar:"funciones_resar.js", puni:"funciones_puni.js", comb:"funciones.js"}[TIPO];
+// Mismo código de cálculo y mismas tasas que la calculadora oficial de ARCA (copia sincronizada a diario).
+if (ARCHIVO) document.write('<script src="arca/' + ARCHIVO + '"><\/script><script src="arca/tasas_' + TIPO + '.js"><\/script>');
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="resultado" aria-live="polite"></div>
+
+<script>
+var FORMS = {
+  resar: {nombre:"frmRes", desc:"Para deudas que no se encuentran en gestión judicial.", campos:[
+    ["inputVencimiento","rdesde","dto1",true],["pagoCapital","rhasta","dto2",true],
+    ["importeCapital","rimpor","dto3",false],["pagoIntereses","rcapit","dto4",true,"Opcional"]]},
+  puni: {nombre:"frmPun", desc:"Para deudas que ya se encuentran en gestión judicial.", campos:[
+    ["inicioDemanda","pdesde","dto1",true],["fechaPago","phasta","dto2",true],["importeDemanda","pimpor","dto3",false]]},
+  comb: {nombre:"frmCom", desc:"Para deudas en gestión judicial y para las que no lo están: resarcitorios hasta el inicio de la demanda y punitorios desde ahí.", campos:[
+    ["fechaVencimiento","fvenci","dto1",true],["fechaInicioDemanda","fdeman","dto2",true],["fechaPagoCapital","fpagoc","dto3",true],
+    ["importeDemanda","icapit","dto4",false],["pagoIntereses","fpagoi","dto5",true,"Opcional"]]}
+};
+
+function avisarAltura(){
+  try { parent.postMessage({calcAltura: document.documentElement.scrollHeight, tipo: TIPO}, "*"); } catch(e) {}
+}
+
+function armarFormulario(){
+  var app = document.getElementById("app");
+  if (TIPO === "tasas") {
+    app.innerHTML = '<p class="desc">Tasas de interés resarcitorio y punitorio de los regímenes actual y anterior, tal como las publica ARCA.</p><div class="tabla-tasas" id="tt">Cargando…</div>';
+    fetch("arca/evolucion.html", {cache:"no-cache"}).then(function(r){return r.text();}).then(function(h){
+      document.getElementById("tt").innerHTML = h; avisarAltura();
+    }).catch(function(){ document.getElementById("tt").textContent = "No se pudo cargar la tabla."; });
+    return;
+  }
+  var cfg = FORMS[TIPO], h = '<p class="desc">' + cfg.desc + '</p><form name="' + cfg.nombre + '" onsubmit="return false">';
+  cfg.campos.forEach(function(c){
+    var esFechaCampo = c[3], etiqueta = window[c[2]];
+    h += '<div><label for="' + c[0] + '">' + etiqueta + (c[4] ? ' <small>(' + c[4] + ')</small>' : '') + '</label>' +
+         '<input type="text" id="' + c[0] + '" name="' + c[1] + '" autocomplete="off" ' +
+         (esFechaCampo ? 'inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" onkeypress="return soloFecha(this.value);"'
+                       : 'inputmode="decimal" placeholder="Ej.: 150000.50" maxlength="13" onkeypress="return soloNumero(this.value,10,2);"') + '></div>';
+  });
+  h += '<div class="acciones">' +
+       '<button type="button" class="b-cla" onclick="limpiar()">Limpiar</button>' +
+       '<input type="button" class="b-pri" value="Calcular (sin detalle)" onclick="validar(1);">' +
+       '<input type="button" class="b-sec" value="Calcular (con detalle)" onclick="validar(2);">' +
+       '</div>';
+  h += '<p class="nota">Fechas en formato dd/mm/aaaa. Importe sin puntos de miles, con punto para los decimales. ' +
+       (TIPO !== "puni" ? 'La fecha de pago de intereses solo se completa si los intereses se pagan después que el capital. ' : '') +
+       'Hacé un cálculo por cada impuesto, concepto, subconcepto, período o cuota (<a href="https://www.afip.gob.ar/genericos/conceptosSubconceptosValidos/" target="_blank" rel="noopener">listado de códigos</a>).</p>';
+  h += '</form>';
+  app.innerHTML = h;
+}
+
+function limpiar(){
+  var f = document.forms[0]; if (f) f.reset();
+  document.getElementById("resultado").innerHTML = "";
+  avisarAltura();
+}
+
+// La calculadora de ARCA muestra el resultado en una ventana nueva (window.open + document.write).
+// Acá se captura ese mismo contenido y se muestra debajo del formulario.
+window.open = function(){
+  var partes = [];
+  return {
+    focus: function(){},
+    document: {
+      open: function(){ partes = []; },
+      write: function(s){ partes.push(s); },
+      close: function(){ mostrarResultado(partes.join("")); }
+    }
+  };
+};
+
+function mostrarResultado(html){
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("img").forEach(function(i){ i.remove(); });
+  var r = document.getElementById("resultado");
+  r.innerHTML = '<div class="marco">' + doc.body.innerHTML + '<div class="imprimir"><button type="button" onclick="window.print()">Imprimir</button></div></div>';
+  avisarAltura();
+  setTimeout(function(){ r.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 50);
+}
+
+armarFormulario();
+window.addEventListener("load", avisarAltura);
+window.addEventListener("resize", avisarAltura);
+</script>
+</body>
+</html>

@@ -89,6 +89,17 @@ section.alt{background:#EEEAE0}
 .car h3{font-size:18px}
 .car .go{margin-top:auto;font-size:14.5px;font-weight:600;color:var(--navy)}
 
+/* Calculadora de intereses */
+.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.calc-tabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap}
+.calc-tabs button:hover{border-color:var(--gold)}
+.calc-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.calc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
+.calc-box iframe{display:block;width:100%;height:420px;border:0}
+.calc-tasa{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.calc-tasa b{color:var(--navy);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.calc-box{padding:18px}}
+
 /* Vencimientos */
 .venc h3{font-size:18px}
 .venc .sub{font-size:14px;color:var(--muted);margin-top:-6px}
@@ -157,6 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#carruseles">Guías</a>
       <a href="#vencimientos">Vencimientos</a>
       <a href="#noticias">Noticias</a>
+      <a href="#calculadora">Calculadora</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -298,6 +310,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="fine">Los titulares pertenecen a sus respectivos medios. Última actualización: 02/12/2026.</p>
     </div>
   </section>
+
+  <section id="calculadora" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Herramientas</p>
+        <h2>Calculadora de intereses</h2>
+        <p>Intereses resarcitorios y punitorios de obligaciones impositivas y de la seguridad social, desde marzo de 1993. Usa las mismas fórmulas y tasas que la calculadora oficial de ARCA y se sincroniza con ella todos los días.</p>
+        <p class="calc-tasa" id="calcTasa"></p>
+      </div>
+      <div class="calc-tabs" role="tablist" aria-label="Tipo de cálculo">
+        <button type="button" role="tab" aria-selected="true" data-tipo="resar">Resarcitorios</button>
+        <button type="button" role="tab" aria-selected="false" data-tipo="puni">Punitorios</button>
+        <button type="button" role="tab" aria-selected="false" data-tipo="comb">Resarcitorios y punitorios</button>
+        <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
+      </div>
+      <div class="calc-box">
+        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar" title="Calculadora de intereses" loading="lazy"></iframe>
+      </div>
+      <p class="fine">Resultado orientativo, calculado con el procedimiento y las tasas publicados por ARCA. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var frame = document.getElementById("calcFrame");
+    var tabs = document.querySelectorAll(".calc-tabs button");
+    tabs.forEach(function(b){
+      b.addEventListener("click", function(){
+        tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        frame.src = "calculadora/calc.html?tipo=" + b.dataset.tipo;
+      });
+    });
+    window.addEventListener("message", function(e){
+      if (e.source === frame.contentWindow && e.data && e.data.calcAltura) frame.style.height = (e.data.calcAltura + 4) + "px";
+    });
+    fetch("calculadora/arca/info.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(i){
+      document.getElementById("calcTasa").innerHTML =
+        "<span>Tasa resarcitoria vigente: <b>" + String(i.resarcitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
+        "<span>Tasa punitoria vigente: <b>" + String(i.punitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
+        "<span>Desde el " + i.resarcitorios.desde + "</span>";
+    }).catch(function(){});
+  })();
+  </script>
 
   <section id="contacto" class="contact">
     <div class="wrap">

@@ -1,0 +1,11 @@
+{
+ "resarcitorios": {
+  "desde": "01/07/2025",
+  "tasa_mensual": 2.75
+ },
+ "punitorios": {
+  "desde": "01/07/2025",
+  "tasa_mensual": 3.5
+ },
+ "sincronizado": "02/12/2026"
+}

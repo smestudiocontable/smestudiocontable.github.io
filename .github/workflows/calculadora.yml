@@ -1,0 +1,36 @@
+name: Sincronizar calculadora
+
+on:
+  schedule:
+    # Todos los días: copia de ARCA el código de cálculo y las tasas de interés vigentes.
+    - cron: "43 9 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-index
+  cancel-in-progress: false
+
+jobs:
+  calculadora:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bajar código y tasas de ARCA
+        run: python3 scripts/sincronizar_calculadora.py
+
+      - name: Guardar y publicar
+        run: |
+          git add -A calculadora
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "SM Estudio Contable"
+          git config user.email "smestudiocontablecat@gmail.com"
+          git commit -m "Sincroniza calculadora de intereses con ARCA"
+          git pull --rebase -q
+          git push
