@@ -16,6 +16,7 @@ jobs:
           for u in $(grep -oiE 'href="[^"]*(tasas|codigo|Codigo|listado)[^"]*"' *.aspx | sed 's/.*href="//;s/"$//' | sort -u); do
             n=$(echo "$u" | tr '/:?&=' '_____' | cut -c1-120); curl -sSL -A "Mozilla/5.0" -o "x_$n" "$(python3 -c "import urllib.parse,sys;print(urllib.parse.urljoin('$B/default.aspx',sys.argv[1]))" "$u")"
           done
+          for j in js/funciones.js js/funciones_puni.js js/funciones_resar.js atp.aspx; do curl -sSL -A "Mozilla/5.0" -o "j_$(basename $j)" "$B/$j"; done
           ls -la
       - run: |
           cd out && git init -q && git checkout -q -b diag && git add -A && git -c user.name=d -c user.email=d@d commit -qm diag
