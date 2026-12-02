@@ -1,5 +1,7 @@
 name: diag
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   d:
     runs-on: ubuntu-latest
@@ -15,5 +17,6 @@ jobs:
             n=$(echo "$u" | tr '/:?&=' '_____' | cut -c1-120); curl -sSL -A "Mozilla/5.0" -o "x_$n" "$(python3 -c "import urllib.parse,sys;print(urllib.parse.urljoin('$B/default.aspx',sys.argv[1]))" "$u")"
           done
           ls -la
-      - uses: actions/upload-artifact@v4
-        with: {name: arca, path: out}
+      - run: |
+          cd out && git init -q && git checkout -q -b diag && git add -A && git -c user.name=d -c user.email=d@d commit -qm diag
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag
