@@ -89,6 +89,49 @@ section.alt{background:#EEEAE0}
 .car h3{font-size:18px}
 .car .go{margin-top:auto;font-size:14.5px;font-weight:600;color:var(--navy)}
 
+/* Herramientas: mis vencimientos y simulador de monotributo */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin-bottom:24px}
+.tool h3{font-size:19px;color:var(--navy)}
+.tool .como{font-size:15px;color:var(--muted);margin:6px 0 16px}
+.tool .como b{color:var(--ink);font-weight:600}
+.digitos{display:flex;gap:8px;flex-wrap:wrap}
+.digitos button{font:inherit;font-size:17px;font-weight:700;width:46px;height:46px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-variant-numeric:tabular-nums}
+.digitos button:hover{border-color:var(--gold)}
+.digitos button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mis-venc{margin-top:16px}
+.mis-venc:empty{display:none}
+.mis-venc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mis-venc li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#FBFAF6}
+.mis-venc .fecha{font-weight:700;color:var(--navy);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mis-venc .que{font-size:14.5px;line-height:1.35}
+.mis-venc .que small{display:block;color:var(--muted);font-size:13px}
+.mis-venc li.pasado{opacity:.55}
+.mono-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
+.mono-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--navy);margin-bottom:6px}
+.mono-form label small{font-weight:400;color:var(--muted)}
+.mono-form input[type=text],.mono-form input[type=number],.mono-form select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.mono-form input:focus,.mono-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.mono-checks{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.mono-checks label{font-size:15px;font-weight:400;color:var(--ink);letter-spacing:0;margin:0;display:flex;gap:10px;align-items:flex-start}
+.mono-checks input{margin-top:5px;accent-color:var(--navy)}
+.mono-acciones{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.mono-acciones button{font:inherit;font-weight:600;font-size:15px;padding:11px 22px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.mono-acciones .pri{background:var(--navy);color:#fff;border:1.5px solid var(--navy)}
+.mono-acciones .cla{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.mono-res{margin-top:22px}
+.mono-res:empty{display:none}
+.mono-res .cat{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#FBFAF6}
+.mono-res .letra{font-family:var(--display);font-size:56px;line-height:1;color:var(--navy);background:#fff;border:1.5px solid var(--gold);border-radius:10px;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.mono-res .cuota{font-size:15px;color:var(--muted)}
+.mono-res .cuota b{display:block;font-size:26px;color:var(--navy);font-variant-numeric:tabular-nums}
+.mono-res table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.mono-res td{padding:7px 0;border-bottom:1px solid var(--line)}
+.mono-res td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--navy)}
+.mono-res tr.tot td{border-bottom:0;font-weight:700}
+.mono-res .por{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.mono-res .alerta{border:1px solid #D9A3A3;background:#FBF1F1;color:#7A2222;border-radius:10px;padding:16px 18px;font-size:15.5px}
+.mono-res .alerta b{display:block;font-size:17px;margin-bottom:4px}
+
 /* Calculadora de intereses */
 .calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .calc-tabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap}
@@ -169,6 +212,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#vencimientos">Vencimientos</a>
       <a href="#noticias">Noticias</a>
       <a href="#calculadora">Calculadora</a>
+      <a href="#monotributo">Monotributo</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -270,6 +314,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h2>Agenda de ARCA · diciembre 2026</h2>
         <p>Fechas según la terminación de tu CUIT. Fuente: agenda oficial de vencimientos de ARCA.</p>
       </div>
+      <div class="tool" id="misVencimientos">
+        <h3>¿Qué vence en mi CUIT?</h3>
+        <p class="como"><b>Cómo se usa:</b> tocá el último número de tu CUIT y te mostramos solo las fechas que te tocan este mes, ordenadas de la más próxima a la más lejana.</p>
+        <div class="digitos" role="group" aria-label="Último número del CUIT">
+          <button type="button" aria-pressed="false">0</button><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button>
+        </div>
+        <div class="mis-venc" id="misVencLista" aria-live="polite"></div>
+      </div>
       <!-- VENCIMIENTOS:INICIO (se reemplaza cada mes) -->
       <div class="grid g3">
         <article class="card venc"><h3>Autónomos</h3><p class="sub">Pago mensual</p><table><thead><tr><th>Terminación de CUIT</th><th>Vence</th></tr></thead><tbody><tr><td>0, 1, 2 y 3</td><td>09/12</td></tr><tr><td>4, 5 y 6</td><td>10/12</td></tr><tr><td>7, 8 y 9</td><td>11/12</td></tr></tbody></table></article>
@@ -283,6 +335,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="fine">Verificá siempre en <a href="https://www.argentina.gob.ar/arca/vencimientos">argentina.gob.ar/arca/vencimientos</a>: las fechas pueden prorrogarse.</p>
     </div>
   </section>
+  <script>
+  (function(){
+    var caja = document.getElementById("misVencimientos");
+    if (!caja) return;
+    var botones = caja.querySelectorAll(".digitos button");
+    var lista = document.getElementById("misVencLista");
+    var titulo = (document.querySelector("#vencimientos h2") || {}).textContent || "";
+    var anio = (titulo.match(/(\d{4})/) || [])[1] || String(new Date().getFullYear());
+    function aplica(etiqueta, d){
+      var t = etiqueta.toLowerCase();
+      if (/\btod[ao]s\b/.test(t)) return true;
+      var nums = t.match(/\d/g) || [];
+      return nums.indexOf(String(d)) >= 0;
+    }
+    function mostrar(d){
+      var items = [];
+      document.querySelectorAll("#vencimientos article.venc").forEach(function(card){
+        var nombre = card.querySelector("h3").textContent;
+        var sub = (card.querySelector(".sub") || {}).textContent || "";
+        card.querySelectorAll("tbody tr").forEach(function(tr){
+          var td = tr.querySelectorAll("td"); if (td.length < 2) return;
+          var etiqueta = td[0].textContent, fecha = td[1].textContent.trim();
+          if (!aplica(etiqueta, d)) return;
+          var extra = etiqueta.indexOf("·") >= 0 ? etiqueta.split("·")[0].trim() : sub;
+          var p = fecha.split("/"), orden = anio + p[1] + p[0];
+          items.push({fecha: fecha, nombre: nombre, extra: extra, orden: orden});
+        });
+      });
+      items.sort(function(a, b){ return a.orden < b.orden ? -1 : a.orden > b.orden ? 1 : 0; });
+      var hoy = new Date(), hoyN = String(hoy.getFullYear()) + ("0" + (hoy.getMonth() + 1)).slice(-2) + ("0" + hoy.getDate()).slice(-2);
+      if (!items.length) { lista.innerHTML = "<p>No hay vencimientos para esa terminación en la agenda de este mes.</p>"; return; }
+      lista.innerHTML = "<ul>" + items.map(function(i){
+        return '<li class="' + (i.orden < hoyN ? "pasado" : "") + '"><span class="fecha">' + i.fecha + '</span><span class="que">' + i.nombre + '<small>' + i.extra + (i.orden < hoyN ? " · ya venció" : "") + '</small></span></li>';
+      }).join("") + "</ul>";
+    }
+    botones.forEach(function(b){
+      b.addEventListener("click", function(){
+        botones.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        mostrar(b.textContent.trim());
+      });
+    });
+  })();
+  </script>
 
   <section id="noticias">
     <div class="wrap">
@@ -350,6 +445,109 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         "<span>Tasa punitoria vigente: <b>" + String(i.punitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
         "<span>Desde el " + i.resarcitorios.desde + "</span>";
     }).catch(function(){});
+  })();
+  </script>
+
+  <section id="monotributo">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Herramientas</p>
+        <h2>Simulador de categoría de Monotributo</h2>
+        <p>Averiguá en qué categoría te corresponde estar y cuánto pagás por mes, con el cuadro oficial de ARCA <span id="monoVig"></span>.</p>
+      </div>
+      <div class="tool">
+        <p class="como" style="margin-top:0"><b>Cómo se usa:</b> elegí tu actividad y cargá los datos de los <b>últimos 12 meses</b>: lo que facturaste (ingresos brutos), los metros del local, la luz consumida y los alquileres pagados. Si no tenés local o no pagás alquiler, dejá esos campos vacíos. Después tocá <b>Calcular</b>. La categoría es la más baja en la que entran todos tus datos.</p>
+        <form class="mono-form" id="monoForm" onsubmit="return false">
+          <div><label for="mAct">Actividad</label>
+            <select id="mAct"><option value="servicios">Servicios (locaciones y prestaciones)</option><option value="bienes">Venta de cosas muebles</option></select></div>
+          <div><label for="mIng">Ingresos brutos de los últimos 12 meses</label>
+            <input type="text" id="mIng" inputmode="decimal" placeholder="Ej.: 18.500.000" autocomplete="off"></div>
+          <div><label for="mSup">Superficie afectada <small>(m², opcional)</small></label>
+            <input type="text" id="mSup" inputmode="decimal" placeholder="Ej.: 40" autocomplete="off"></div>
+          <div><label for="mEne">Energía eléctrica anual <small>(kWh, opcional)</small></label>
+            <input type="text" id="mEne" inputmode="decimal" placeholder="Ej.: 4.500" autocomplete="off"></div>
+          <div><label for="mAlq">Alquileres de los últimos 12 meses <small>(opcional)</small></label>
+            <input type="text" id="mAlq" inputmode="decimal" placeholder="Ej.: 2.400.000" autocomplete="off"></div>
+          <div id="mPreWrap" hidden><label for="mPre">Precio unitario más alto que vendés <small>(opcional)</small></label>
+            <input type="text" id="mPre" inputmode="decimal" placeholder="Ej.: 350.000" autocomplete="off"></div>
+          <div><label for="mAdh">Adherentes a la obra social <small>(familiares a cargo)</small></label>
+            <input type="number" id="mAdh" min="0" max="20" value="0"></div>
+          <div class="mono-checks">
+            <label><input type="checkbox" id="mDep"> Trabajo en relación de dependencia o aporto a otra caja previsional (no pago jubilación ni obra social en el monotributo).</label>
+            <label><input type="checkbox" id="mJub"> Soy jubilado/a (no pago obra social en el monotributo).</label>
+            <label><input type="checkbox" id="mPob"> Mi actividad está en una localidad de hasta 40.000 habitantes (la superficie no se tiene en cuenta).</label>
+          </div>
+          <div class="mono-acciones"><button type="button" class="cla" id="mLimpiar">Limpiar</button><button type="button" class="pri" id="mCalcular">Calcular</button></div>
+        </form>
+        <div class="mono-res" id="monoRes" aria-live="polite"></div>
+      </div>
+      <p class="fine">Simulación orientativa con el cuadro oficial de ARCA, que se actualiza solo cuando ARCA publica valores nuevos. Hay casos especiales (por ejemplo, locación de hasta 2 inmuebles, trabajadores promovidos o efectores sociales) que no pagan algunos componentes. Consultanos para tu caso.</p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var DATOS = null;
+    var $ = function(id){ return document.getElementById(id); };
+    var res = $("monoRes");
+    function num(v){
+      v = String(v || "").trim().replace(/\s|\$/g, "");
+      if (!v) return 0;
+      if (v.indexOf(",") >= 0) v = v.replace(/\./g, "").replace(",", ".");
+      else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, "");
+      var n = parseFloat(v); return isNaN(n) ? NaN : n;
+    }
+    function pesos(n){ return "$ " + n.toLocaleString("es-AR", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+    function miles(n){ return n.toLocaleString("es-AR", {maximumFractionDigits:2}); }
+    $("mAct").addEventListener("change", function(){ $("mPreWrap").hidden = this.value !== "bienes"; });
+    fetch("herramientas/monotributo.json", {cache:"no-cache"}).then(function(r){ return r.json(); }).then(function(d){
+      DATOS = d; $("monoVig").textContent = "(valores desde el " + d.vigencia + ")";
+    }).catch(function(){ res.innerHTML = '<div class="alerta">No se pudo cargar el cuadro de categorías. Probá de nuevo en un rato.</div>'; });
+
+    $("mLimpiar").addEventListener("click", function(){ $("monoForm").reset(); $("mPreWrap").hidden = true; res.innerHTML = ""; });
+    $("mCalcular").addEventListener("click", function(){
+      if (!DATOS) return;
+      var act = $("mAct").value, ing = num($("mIng").value), sup = num($("mSup").value), ene = num($("mEne").value),
+          alq = num($("mAlq").value), pre = act === "bienes" ? num($("mPre").value) : 0, adh = parseInt($("mAdh").value, 10) || 0,
+          dep = $("mDep").checked, jub = $("mJub").checked, pob = $("mPob").checked;
+      if (isNaN(ing) || isNaN(sup) || isNaN(ene) || isNaN(alq) || isNaN(pre)) { res.innerHTML = '<div class="alerta"><b>Revisá los datos</b>Cargá solo números (por ejemplo 18500000 o 18.500.000,50).</div>'; return; }
+      if (ing <= 0) { res.innerHTML = '<div class="alerta"><b>Falta un dato</b>Cargá los ingresos brutos de los últimos 12 meses.</div>'; return; }
+      if (pob) sup = 0;
+      var cats = DATOS.categorias, ult = cats[cats.length - 1];
+      var excl = [];
+      if (ing > ult.ingresos) excl.push("los ingresos brutos superan el máximo del régimen (" + pesos(ult.ingresos) + ")");
+      if (sup > ult.superficie) excl.push("la superficie supera los " + miles(ult.superficie) + " m²");
+      if (ene > ult.energia) excl.push("la energía consumida supera los " + miles(ult.energia) + " kWh");
+      if (alq > ult.alquileres) excl.push("los alquileres superan el máximo (" + pesos(ult.alquileres) + ")");
+      if (pre > ult.precio_unitario) excl.push("el precio unitario de venta supera el máximo (" + pesos(ult.precio_unitario) + ")");
+      if (excl.length) {
+        res.innerHTML = '<div class="alerta"><b>Con estos datos quedarías fuera del Monotributo</b>Porque ' + excl.join("; ") + '. En ese caso corresponde el Régimen General (IVA y Ganancias). Consultanos y lo vemos juntos.</div>';
+        return;
+      }
+      var cat = null, motivo = [];
+      for (var k = 0; k < cats.length; k++) {
+        var c = cats[k];
+        if (ing <= c.ingresos && sup <= c.superficie && ene <= c.energia && alq <= c.alquileres) { cat = c; break; }
+      }
+      var prev = cats[cats.indexOf(cat) - 1];
+      if (prev) {
+        if (ing > prev.ingresos) motivo.push("ingresos brutos");
+        if (sup > prev.superficie) motivo.push("superficie");
+        if (ene > prev.energia) motivo.push("energía eléctrica");
+        if (alq > prev.alquileres) motivo.push("alquileres");
+      }
+      var imp = act === "bienes" ? cat.imp_bienes : cat.imp_servicios;
+      var sipa = dep ? 0 : cat.sipa;
+      var os = (dep || jub) ? 0 : cat.obra_social * (1 + adh);
+      var total = imp + sipa + os;
+      var filas = '<tr><td>Impuesto integrado (' + (act === "bienes" ? "venta de cosas muebles" : "servicios") + ')</td><td>' + pesos(imp) + '</td></tr>' +
+        '<tr><td>Aporte jubilatorio (SIPA)' + (dep ? " · no corresponde" : "") + '</td><td>' + pesos(sipa) + '</td></tr>' +
+        '<tr><td>Obra social' + ((dep || jub) ? " · no corresponde" : (adh ? " (titular + " + adh + " adherente" + (adh > 1 ? "s" : "") + ")" : "")) + '</td><td>' + pesos(os) + '</td></tr>' +
+        '<tr class="tot"><td>Total mensual</td><td>' + pesos(total) + '</td></tr>';
+      res.innerHTML = '<div class="cat"><div class="letra">' + cat.categoria + '</div><div class="cuota">Te corresponde la categoría <b>' + cat.categoria + '</b>Cuota mensual: ' + pesos(total) + '</div></div>' +
+        '<table>' + filas + '</table>' +
+        '<p class="por">' + (motivo.length ? "Lo que te ubica en esta categoría: " + motivo.join(", ") + "." : "Todos tus datos entran en la primera categoría.") +
+        " Límites de la categoría " + cat.categoria + ": ingresos hasta " + pesos(cat.ingresos) + ", superficie hasta " + miles(cat.superficie) + " m², energía hasta " + miles(cat.energia) + " kWh y alquileres hasta " + pesos(cat.alquileres) + ".</p>";
+    });
   })();
   </script>
 
