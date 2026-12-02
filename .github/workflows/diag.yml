@@ -5,7 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sSL -A "Mozilla/5.0" -o p.html https://www.afip.gob.ar/vencimientos/
-          grep -oiE '(src|href)="[^"]+"' p.html | sort -u | head -80
-          echo ----
-          grep -oiE '.{120}(json|ajax|fetch\(|\.asp\?|getJSON|vencimiento)[^<]{0,200}' p.html | head -40
+          curl -sSL -A "Mozilla/5.0" https://www.afip.gob.ar/sitio/componentes/accordionVencimientos/js/vencimientos-poncheda.js | head -c 6000
