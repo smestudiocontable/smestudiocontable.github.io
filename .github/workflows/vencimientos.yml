@@ -1,0 +1,35 @@
+name: Actualizar vencimientos
+
+on:
+  schedule:
+    # Cada 3 horas: apenas ARCA publica la agenda del mes nuevo, se pasa a la página.
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-index
+  cancel-in-progress: false
+
+jobs:
+  vencimientos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer agenda de ARCA
+        run: python3 scripts/actualizar_vencimientos.py
+
+      - name: Guardar y publicar
+        run: |
+          if git diff --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "SM Estudio Contable"
+          git config user.email "smestudiocontablecat@gmail.com"
+          git commit -am "Actualiza vencimientos ($(grep -o 'Agenda de ARCA · [a-z]* [0-9]*' index.html | sed 's/Agenda de ARCA · //'))"
+          git pull --rebase -q
+          git push

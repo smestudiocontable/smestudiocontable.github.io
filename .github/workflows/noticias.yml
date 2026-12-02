@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publicar-index
+  cancel-in-progress: false
+
 jobs:
   noticias:
     runs-on: ubuntu-latest
@@ -27,4 +31,5 @@ jobs:
           git config user.name "SM Estudio Contable"
           git config user.email "smestudiocontablecat@gmail.com"
           git commit -am "Actualiza noticias $(TZ=America/Argentina/Buenos_Aires date +%d/%m/%Y)"
+          git pull --rebase -q
           git push

@@ -1,8 +1,0 @@
-name: diag
-on: workflow_dispatch
-jobs:
-  d:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          curl -sSL -A "Mozilla/5.0" "https://www.afip.gob.ar/vencimientos/xml/vencimientos.xml" | head -c 9000
