@@ -108,7 +108,8 @@ section.alt{background:#EEEAE0}
 .mis-venc li.pasado{opacity:.55}
 .mono-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
 .mono-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--navy);margin-bottom:6px}
-.mono-form label small{font-weight:400;color:var(--muted)}
+.mono-form label small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:1px}
+@media (max-width:600px){.tool{padding:18px}}
 .mono-form input[type=text],.mono-form input[type=number],.mono-form select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
 .mono-form input:focus,.mono-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
 .mono-checks{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:15px}
@@ -421,7 +422,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
       </div>
       <div class="calc-box">
-        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=3" title="Calculadora de intereses" loading="lazy"></iframe>
+        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=4" title="Calculadora de intereses" loading="lazy"></iframe>
       </div>
       <p class="fine">Resultado orientativo, calculado con el procedimiento y las tasas publicados por ARCA. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
     </div>
@@ -433,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     tabs.forEach(function(b){
       b.addEventListener("click", function(){
         tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-        frame.src = "calculadora/calc.html?v=3&tipo=" + b.dataset.tipo;
+        frame.src = "calculadora/calc.html?v=4&tipo=" + b.dataset.tipo;
       });
     });
     window.addEventListener("message", function(e){
