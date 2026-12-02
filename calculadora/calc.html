@@ -150,6 +150,7 @@ function mostrarResultado(html){
   });
   var r = document.getElementById("resultado");
   r.innerHTML = '<div class="marco">' + doc.body.innerHTML + '<div class="imprimir"><button type="button" onclick="window.print()">Imprimir</button></div></div>';
+  try { parent.postMessage({calcUso: TIPO}, "*"); } catch(e) {}
   avisarAltura();
   setTimeout(function(){ r.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 50);
 }

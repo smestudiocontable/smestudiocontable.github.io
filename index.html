@@ -389,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     botones.forEach(function(b){
       b.addEventListener("click", function(){
         botones.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        mostrar(b.textContent.trim());
+        mostrar(b.textContent.trim()); gcEvento("mis-vencimientos");
       });
     });
   })();
@@ -437,7 +437,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
       </div>
       <div class="calc-box">
-        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=5" title="Calculadora de intereses" loading="lazy"></iframe>
+        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=6" title="Calculadora de intereses" loading="lazy"></iframe>
       </div>
       <p class="fine">Resultado orientativo, calculado con el procedimiento y las tasas publicados por ARCA. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
     </div>
@@ -449,11 +449,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     tabs.forEach(function(b){
       b.addEventListener("click", function(){
         tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-        frame.src = "calculadora/calc.html?v=5&tipo=" + b.dataset.tipo;
+        frame.src = "calculadora/calc.html?v=6&tipo=" + b.dataset.tipo; gcEvento("calculadora-pestana-" + b.dataset.tipo);
       });
     });
     window.addEventListener("message", function(e){
       if (e.source === frame.contentWindow && e.data && e.data.calcAltura) frame.style.height = (e.data.calcAltura + 4) + "px";
+      if (e.source === frame.contentWindow && e.data && e.data.calcUso) gcEvento("calculadora-calcular-" + e.data.calcUso);
     });
     fetch("calculadora/arca/info.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(i){
       document.getElementById("calcTasa").innerHTML =
@@ -522,6 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     $("mLimpiar").addEventListener("click", function(){ $("monoForm").reset(); $("mPreWrap").hidden = true; res.innerHTML = ""; });
     $("mCalcular").addEventListener("click", function(){
       if (!DATOS) return;
+      gcEvento("monotributo-calcular");
       var act = $("mAct").value, ing = num($("mIng").value), sup = num($("mSup").value), ene = num($("mEne").value),
           alq = num($("mAlq").value), pre = act === "bienes" ? num($("mPre").value) : 0, adh = parseInt($("mAdh").value, 10) || 0,
           dep = $("mDep").checked, jub = $("mJub").checked, pob = $("mPob").checked;
@@ -619,8 +621,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   btn.addEventListener("click", function(e){ e.stopPropagation(); abrir(panel.hidden); });
   document.addEventListener("click", function(e){ if (!panel.hidden && !document.getElementById("wa").contains(e.target)) abrir(false); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrir(false); });
-  panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ abrir(false); }); });
+  panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ gcEvento("whatsapp-" + (a.href.indexOf("4931490") > 0 ? "maria-belen" : "facundo")); abrir(false); }); });
 })();
 </script>
+<!-- Contador de visitas (GoatCounter: sin cookies, sin datos personales) -->
+<script>
+function gcEvento(nombre){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: nombre, title: nombre, event: true}); } catch(e) {} }
+</script>
+<script data-goatcounter="https://smestudiocontable.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
