@@ -77,7 +77,7 @@ var FORMS = {
 };
 
 function avisarAltura(){
-  try { parent.postMessage({calcAltura: document.documentElement.scrollHeight, tipo: TIPO}, "*"); } catch(e) {}
+  try { parent.postMessage({calcAltura: Math.ceil(document.body.getBoundingClientRect().height), tipo: TIPO}, "*"); } catch(e) {}
 }
 
 function armarFormulario(){
@@ -141,6 +141,8 @@ function mostrarResultado(html){
 armarFormulario();
 window.addEventListener("load", avisarAltura);
 window.addEventListener("resize", avisarAltura);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(avisarAltura);
+if (window.ResizeObserver) new ResizeObserver(avisarAltura).observe(document.body);
 </script>
 </body>
 </html>

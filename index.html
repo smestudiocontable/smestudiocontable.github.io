@@ -421,7 +421,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
       </div>
       <div class="calc-box">
-        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar" title="Calculadora de intereses" loading="lazy"></iframe>
+        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=2" title="Calculadora de intereses" loading="lazy"></iframe>
       </div>
       <p class="fine">Resultado orientativo, calculado con el procedimiento y las tasas publicados por ARCA. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
     </div>
@@ -433,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     tabs.forEach(function(b){
       b.addEventListener("click", function(){
         tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-        frame.src = "calculadora/calc.html?tipo=" + b.dataset.tipo;
+        frame.src = "calculadora/calc.html?v=2&tipo=" + b.dataset.tipo;
       });
     });
     window.addEventListener("message", function(e){
