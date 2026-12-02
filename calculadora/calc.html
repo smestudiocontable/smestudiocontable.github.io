@@ -49,6 +49,17 @@ input[type=text]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3p
 .tabla-tasas th,.tabla-tasas td{border-bottom:1px solid var(--line);padding:7px 10px;white-space:nowrap}
 .tabla-tasas th{background:#F1EDE3;color:var(--navy);font-weight:600;text-align:center}
 .tabla-tasas td[id^=tdreg]{white-space:normal;vertical-align:top;background:#FBFAF6;font-size:13px;color:var(--navy);width:90px}
+@media (max-width:520px){
+  #resultado .marco{padding:12px}
+  #resultado font{font-size:14px !important}
+  #resultado td,#resultado th{padding:6px 5px}
+  /* Datos del cálculo: etiqueta arriba y valor abajo, sin partir las etiquetas */
+  #resultado table table tr{display:flex;flex-direction:column;padding:4px 0}
+  #resultado table table td{padding:0 !important;white-space:nowrap}
+  #resultado table table td + td font{font-weight:400}
+  #resultado table table td + td b{font-weight:600}
+  #resultado .dp{display:none}
+}
 @media print{.acciones,.nota,.desc,form,.imprimir{display:none !important}}
 </style>
 <script>
@@ -132,6 +143,10 @@ window.open = function(){
 function mostrarResultado(html){
   var doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("img").forEach(function(i){ i.remove(); });
+  // Separa los ":" de los datos para poder ocultarlos en el celular (etiqueta arriba, valor abajo)
+  doc.querySelectorAll("table table td + td").forEach(function(td){
+    td.innerHTML = td.innerHTML.replace(/^((?:\s|<[^>]+>)*):\s?/, '$1<span class="dp">: </span>');
+  });
   var r = document.getElementById("resultado");
   r.innerHTML = '<div class="marco">' + doc.body.innerHTML + '<div class="imprimir"><button type="button" onclick="window.print()">Imprimir</button></div></div>';
   avisarAltura();
