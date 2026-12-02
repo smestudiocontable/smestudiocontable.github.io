@@ -459,7 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="como" style="margin-top:0"><b>Cómo se usa:</b> elegí tu actividad y cargá los datos de los <b>últimos 12 meses</b>: lo que facturaste (ingresos brutos), los metros del local, la luz consumida y los alquileres pagados. Si no tenés local o no pagás alquiler, dejá esos campos vacíos. Después tocá <b>Calcular</b>. La categoría es la más baja en la que entran todos tus datos.</p>
         <form class="mono-form" id="monoForm" onsubmit="return false">
           <div><label for="mAct">Actividad</label>
-            <select id="mAct"><option value="servicios">Servicios (locaciones y prestaciones)</option><option value="bienes">Venta de cosas muebles</option></select></div>
+            <select id="mAct"><option value="servicios">Servicios</option><option value="bienes">Venta de cosas muebles</option></select></div>
           <div><label for="mIng">Ingresos brutos de los últimos 12 meses</label>
             <input type="text" id="mIng" inputmode="decimal" placeholder="Ej.: 18.500.000" autocomplete="off"></div>
           <div><label for="mSup">Superficie afectada <small>(m², opcional)</small></label>
@@ -543,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         '<tr><td>Aporte jubilatorio (SIPA)' + (dep ? " · no corresponde" : "") + '</td><td>' + pesos(sipa) + '</td></tr>' +
         '<tr><td>Obra social' + ((dep || jub) ? " · no corresponde" : (adh ? " (titular + " + adh + " adherente" + (adh > 1 ? "s" : "") + ")" : "")) + '</td><td>' + pesos(os) + '</td></tr>' +
         '<tr class="tot"><td>Total mensual</td><td>' + pesos(total) + '</td></tr>';
-      res.innerHTML = '<div class="cat"><div class="letra">' + cat.categoria + '</div><div class="cuota">Te corresponde la categoría <b>' + cat.categoria + '</b>Cuota mensual: ' + pesos(total) + '</div></div>' +
+      res.innerHTML = '<div class="cat"><div class="letra">' + cat.categoria + '</div><div class="cuota">Te corresponde la categoría ' + cat.categoria + '<b>' + pesos(total) + '</b>de cuota mensual</div></div>' +
         '<table>' + filas + '</table>' +
         '<p class="por">' + (motivo.length ? "Lo que te ubica en esta categoría: " + motivo.join(", ") + "." : "Todos tus datos entran en la primera categoría.") +
         " Límites de la categoría " + cat.categoria + ": ingresos hasta " + pesos(cat.ingresos) + ", superficie hasta " + miles(cat.superficie) + " m², energía hasta " + miles(cat.energia) + " kWh y alquileres hasta " + pesos(cat.alquileres) + ".</p>";
