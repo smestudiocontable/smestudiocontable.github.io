@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sSL -A "Mozilla/5.0" https://www.afip.gob.ar/sitio/componentes/accordionVencimientos/js/vencimientos-poncheda.js | head -c 6000
+          curl -sSL -A "Mozilla/5.0" "https://www.afip.gob.ar/vencimientos/xml/vencimientos.xml" | head -c 9000
