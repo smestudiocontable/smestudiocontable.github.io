@@ -94,7 +94,7 @@ def main():
     cambios = []
     for nombre, contenido in archivos.items():
         ruta = os.path.join(DESTINO, nombre)
-        anterior = open(ruta, encoding="utf-8").read() if os.path.exists(ruta) else None
+        anterior = open(ruta, encoding="utf-8", newline="").read() if os.path.exists(ruta) else None
         if anterior != contenido:
             with open(ruta, "w", encoding="utf-8", newline="") as f:
                 f.write(contenido)
