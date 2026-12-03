@@ -4,214 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SM Estudio Contable</title>
+<meta name="description" content="Servicios contables e impositivos en Catamarca. Monotributo, IVA, Ganancias, sueldos, balances y sociedades. Vencimientos de ARCA, simulador de monotributo y calculadora de intereses.">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SM Estudio Contable · Catamarca">
+<meta property="og:description" content="Tus números en orden, tus impuestos al día. Consultá tus vencimientos, simulá tu monotributo y escribinos por WhatsApp.">
+<meta property="og:url" content="https://smestudiocontable.github.io/">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%230B1F3A'/%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 34 Q22 4 38 14'/%3E%3Cpath d='M12 38V28M20 38V22M28 38V25M36 38V19'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-/* Layout: cabecera azul marino con sello dorado; cuerpo claro en una columna de 1080px con secciones en grilla. Tema único (marca). */
+/* VOICE: formal, sereno, de estudio profesional; pocas palabras.
+   IDEA: un "mostrador de atención": el visitante elige qué necesita y la página le responde en el mismo lugar.
+   PICTURE: el panel "¿Qué necesitás hoy?" con cuatro accesos grandes, en la portada.
+   COLOUR and TYPE: marca del Instagram: azul marino + dorado sobre papel claro; DM Serif Display + DM Sans.
+   LAYOUT: portada con accesos, herramientas en pestañas (una a la vez), servicios, guías en carrusel, novedades breves, contacto. Barra inferior en celular. */
 :root{
   color-scheme: light;
-  --navy:#0B1F3A;
-  --navy-2:#132B4D;
-  --gold:#C9A24B;
-  --gold-soft:#E6D3A1;
-  --paper:#F6F4EF;
-  --card:#FFFFFF;
-  --ink:#16202E;
-  --muted:#5A6678;
-  --line:#DDD8CC;
-  --display:"DM Serif Display", Georgia, "Times New Roman", serif;
+  --navy:#0B1F3A; --navy-2:#132B4D; --gold:#C9A24B; --gold-soft:#E6D3A1; --gold-ink:#8A6A1E;
+  --paper:#F6F4EF; --paper-2:#EEEAE0; --card:#FFFFFF; --ink:#16202E; --muted:#5A6678; --line:#DDD8CC;
+  --display:"DM Serif Display", Georgia, serif;
   --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:clip}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-h1,h2,h3{text-wrap:balance;margin:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:400}
 p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.nw{white-space:nowrap}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Barra superior */
-.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(201,162,75,.35)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(201,162,75,.3)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand span{font-family:var(--display);font-size:22px;letter-spacing:.3px}
+.brand span{font-family:var(--display);font-size:22px;letter-spacing:.3px;white-space:nowrap}
 .brand b{color:var(--gold);font-weight:400}
-nav{display:flex;gap:6px 22px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:15px;font-weight:500;color:#DCE3EE;padding:4px 0;border-bottom:2px solid transparent}
-nav a:hover{color:#fff;border-bottom-color:var(--gold)}
+.top nav{display:flex;align-items:center;gap:26px}
+.top nav a{text-decoration:none;font-size:15px;font-weight:500;color:#DCE3EE;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{color:#fff;border-bottom-color:var(--gold)}
+.top nav .pill{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 18px;background:none;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.top nav .pill:hover{background:rgba(201,162,75,.14);border-bottom-color:var(--gold)}
 
 /* Portada */
-.hero{background:var(--navy);color:#fff;padding:72px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
-.eyebrow{font-size:13px;letter-spacing:3px;font-weight:600;color:var(--gold);text-transform:uppercase}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.05;margin:16px 0 20px}
-.hero h1 em{font-style:normal;color:var(--gold)}
-.hero p.lead{font-size:19px;color:#D5DCE8;max-width:34em}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:13px 24px;border-radius:6px;border:1.5px solid var(--gold)}
-.btn.solid{background:var(--gold);color:var(--navy)}
-.btn.solid:hover{background:var(--gold-soft)}
-.btn.ghost{color:var(--gold)}
-.btn.ghost:hover{background:rgba(201,162,75,.12)}
-.seal{border:1px solid rgba(201,162,75,.5);border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:18px;background:var(--navy-2)}
-.seal .who{font-weight:600;font-size:17px}
-.seal .mp{color:var(--gold);font-size:14px;letter-spacing:1px}
-.seal hr{border:0;border-top:1px solid rgba(201,162,75,.3);margin:0;width:100%}
-.seal .place{font-size:15px;color:#C3CCDA}
-.seal .how-t{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
-.seal .how{font-size:15.5px;color:#D5DCE8;line-height:1.5}
+.hero{background:var(--navy);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(201,162,75,.16);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;position:relative;z-index:1}
+.hero .lugar{font-size:15px;color:var(--gold-soft)}
+.hero h1{font-family:var(--display);font-size:clamp(38px,5.4vw,60px);line-height:1.05;margin:14px 0 18px}
+.hero .lead{font-size:18.5px;color:#D5DCE8;max-width:30em}
+.profs{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.prof{display:flex;align-items:center;gap:12px;font-size:15.5px;color:#E7ECF3}
+.prof .av{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--gold);flex:none}
+.prof b{font-weight:600;white-space:nowrap}
+.prof small{color:var(--gold-soft);font-size:13.5px;white-space:nowrap}
+
+.mostrador{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid rgba(201,162,75,.5)}
+.mostrador h2{font-family:var(--display);font-size:30px;color:var(--navy);line-height:1.1}
+.mostrador > p{font-size:15px;color:var(--muted);margin:6px 0 18px}
+.accesos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.acc{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;font:inherit;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s;min-height:132px}
+.acc:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,31,58,.12)}
+.acc .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+.acc b{font-size:16.5px;color:var(--navy);line-height:1.25}
+.acc small{font-size:13.5px;color:var(--muted);line-height:1.35}
+.acc.wa-acc{background:var(--navy);border-color:var(--navy)}
+.acc.wa-acc .ico{background:var(--gold);color:var(--navy)}
+.acc.wa-acc b{color:#fff}.acc.wa-acc small{color:#C3CCDA}
 
 /* Secciones */
 section{padding:72px 0}
-section.alt{background:#EEEAE0}
-.head{display:flex;flex-direction:column;gap:10px;margin-bottom:36px;max-width:42em}
-.head .eyebrow{color:#8A6A1E}
-.head h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--navy)}
+section.alt{background:var(--paper-2)}
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:30px;max-width:44em}
+.head h2{font-family:var(--display);font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--navy)}
 .head p{color:var(--muted)}
-.grid{display:grid;gap:20px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.card h3{font-size:20px;color:var(--navy);font-weight:700}
-.card p{font-size:15.5px;color:var(--muted)}
-.svc{border-top:4px solid var(--gold)}
-.svc svg{width:34px;height:34px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fine{margin-top:16px;font-size:14px;color:var(--muted)}
+.fine a{color:var(--navy)}
 
-/* Carruseles */
-.car{text-decoration:none;transition:border-color .15s, transform .15s}
-.car:hover{border-color:var(--gold);transform:translateY(-2px)}
-@media (prefers-reduced-motion: reduce){.car{transition:none}.car:hover{transform:none}}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8A6A1E;background:#F3E9CC;border-radius:4px;padding:3px 9px}
-.car h3{font-size:18px}
-.car .go{margin-top:auto;font-size:14.5px;font-weight:600;color:var(--navy)}
+/* Herramientas en pestañas */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:10px;font:inherit;font-size:15.5px;font-weight:600;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap;min-height:48px}
+.tabs button svg{width:20px;height:20px}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button[aria-selected="true"] svg{color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px}
+.panel[hidden]{display:none}
+.panel h3{font-family:var(--display);font-size:clamp(24px,3vw,30px);color:var(--navy);line-height:1.15}
+.panel .como{font-size:15.5px;color:var(--muted);margin:8px 0 20px;max-width:46em}
+.panel .como b{color:var(--ink);font-weight:600}
 
-/* Herramientas: mis vencimientos y simulador de monotributo */
-.tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin-bottom:24px}
-.tool h3{font-size:19px;color:var(--navy)}
-.tool .como{font-size:15px;color:var(--muted);margin:6px 0 16px}
-.tool .como b{color:var(--ink);font-weight:600}
+/* Mis vencimientos */
 .digitos{display:flex;gap:8px;flex-wrap:wrap}
-.digitos button{font:inherit;font-size:17px;font-weight:700;width:46px;height:46px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-variant-numeric:tabular-nums}
+.digitos button{font:inherit;font-size:19px;font-weight:700;width:52px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;font-variant-numeric:tabular-nums}
 .digitos button:hover{border-color:var(--gold)}
 .digitos button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.mis-venc{margin-top:16px}
+.paso-t{font-size:14px;font-weight:700;color:var(--gold-ink);margin:22px 0 10px}
+.paso-t:first-of-type{margin-top:0}
+.imp-chips{display:flex;gap:8px;flex-wrap:wrap}
+.imp-chips button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;min-height:44px;white-space:nowrap}
+.imp-chips button i{width:11px;height:11px;border-radius:50%;background:var(--c);opacity:.35}
+.imp-chips button[aria-pressed="true"]{color:var(--navy);border-color:var(--c)}
+.imp-chips button[aria-pressed="true"] i{opacity:1}
+.mis-venc{margin-top:26px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
 .mis-venc:empty{display:none}
-.mis-venc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
-.mis-venc li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#FBFAF6}
-.mis-venc .fecha{font-weight:700;color:var(--navy);font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mis-venc .que{font-size:14.5px;line-height:1.35}
-.mis-venc .que small{display:block;color:var(--muted);font-size:13px}
-.mis-venc li.pasado{opacity:.55}
-.mono-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px 20px}
-.mono-form label{display:block;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--navy);margin-bottom:6px}
-.mono-form label small{display:block;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:1px}
-@media (max-width:600px){.tool{padding:18px}}
-.mono-form input[type=text],.mono-form input[type=number],.mono-form select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.mes{border:1px solid var(--line);border-radius:14px;padding:16px;background:#FBFAF6}
+.mes .mt{font-family:var(--display);font-size:22px;color:var(--navy);text-transform:capitalize;margin-bottom:10px}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dias .dn{font-size:12.5px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.dias .d{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--muted);border:1.5px solid transparent;background:none;font-family:inherit;padding:0}
+.dias .d.hoy{border-color:var(--navy);color:var(--navy);font-weight:700}
+.dias button.d{background:#fff;border-color:var(--line);color:var(--navy);font-weight:700;cursor:pointer}
+.dias button.d:hover,.dias button.d[aria-pressed="true"]{border-color:var(--gold);background:#FBF3DE}
+.dias button.d.ya{opacity:.45}
+.dias .pts{display:flex;gap:3px}
+.dias .pts i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.linea{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.linea li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);border-radius:6px;transition:background .2s}
+.linea li:last-child{border-bottom:0}
+.linea .f{font-weight:700;color:var(--navy);font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.linea .f small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);text-transform:capitalize}
+.linea .q{font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:baseline}
+.linea .q i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.linea .q small{display:block;color:var(--muted);font-size:13px}
+.linea .e{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.linea li.ya{opacity:.5}
+.linea li.marca{background:#FBF3DE}
+.linea li.prox .e{color:var(--navy);background:var(--gold-soft);border-radius:999px;padding:3px 10px}
+.vacio{color:var(--muted);font-size:15px}
+@media (max-width:760px){.mis-venc{grid-template-columns:1fr}.linea li{grid-template-columns:62px minmax(0,1fr)}.linea .e{grid-column:2;justify-self:start}}
+details.agenda{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+details.agenda summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:15.5px;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+details.agenda summary::-webkit-details-marker{display:none}
+details.agenda summary::before{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-ink);font-weight:700}
+details.agenda[open] summary::before{content:"–"}
+details.agenda .grid{margin-top:14px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.venc{background:#FBFAF6}
+.venc h3{font-family:var(--body);font-size:17px;font-weight:700;color:var(--navy)}
+.venc .sub{font-size:14px;color:var(--muted);margin-top:-6px}
+.venc table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.venc th{text-align:left;font-size:12.5px;color:var(--gold-ink);font-weight:700;padding:6px 0;border-bottom:1px solid var(--line)}
+.venc td{padding:7px 0;border-bottom:1px solid var(--line)}
+.venc tr:last-child td{border-bottom:0}
+.venc th:last-child,.venc td:last-child{text-align:right;font-weight:600;color:var(--navy);white-space:nowrap}
+
+/* Simulador de monotributo */
+.mono-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px 20px}
+.mono-form label{display:block;font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.mono-form label small{display:block;font-weight:400;color:var(--muted);margin-top:1px;font-size:13px}
+.mono-form input[type=text],.mono-form input[type=number],.mono-form select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;min-height:48px}
 .mono-form input:focus,.mono-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
-.mono-checks{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.mono-checks label{font-size:15px;font-weight:400;color:var(--ink);letter-spacing:0;margin:0;display:flex;gap:10px;align-items:flex-start}
-.mono-checks input{margin-top:5px;accent-color:var(--navy)}
+.mono-mas{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:6px 16px}
+.mono-mas summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px}
+.mono-mas summary small{font-weight:400;color:var(--muted)}
+.mono-mas .mono-form{padding:6px 0 14px}
+.mono-checks{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.mono-checks label{font-size:15px;font-weight:400;color:var(--ink);margin:0;display:flex;gap:10px;align-items:flex-start}
+.mono-checks input{margin-top:5px;accent-color:var(--navy);width:18px;height:18px;flex:none}
 .mono-acciones{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.mono-acciones button{font:inherit;font-weight:600;font-size:15px;padding:11px 22px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.mono-acciones button{font:inherit;font-weight:600;font-size:15.5px;padding:12px 24px;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:48px}
 .mono-acciones .pri{background:var(--navy);color:#fff;border:1.5px solid var(--navy)}
 .mono-acciones .cla{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
 .mono-res{margin-top:22px}
 .mono-res:empty{display:none}
-.mono-res .cat{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#FBFAF6}
-.mono-res .letra{font-family:var(--display);font-size:56px;line-height:1;color:var(--navy);background:#fff;border:1.5px solid var(--gold);border-radius:10px;width:84px;height:84px;display:flex;align-items:center;justify-content:center}
-.mono-res .cuota{font-size:15px;color:var(--muted)}
-.mono-res .cuota b{display:block;font-size:26px;color:var(--navy);font-variant-numeric:tabular-nums}
+.mono-res .cat{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-radius:14px;padding:18px 22px;background:var(--navy);color:#C3CCDA}
+.mono-res .letra{font-family:var(--display);font-size:56px;line-height:1;color:var(--navy);background:var(--gold);border-radius:12px;width:84px;height:84px;display:grid;place-items:center}
+.mono-res .cuota{font-size:15px}
+.mono-res .cuota b{display:block;font-size:28px;color:#fff;font-variant-numeric:tabular-nums}
 .mono-res table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;font-variant-numeric:tabular-nums}
-.mono-res td{padding:7px 0;border-bottom:1px solid var(--line)}
+.mono-res td{padding:8px 0;border-bottom:1px solid var(--line)}
 .mono-res td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--navy)}
 .mono-res tr.tot td{border-bottom:0;font-weight:700}
 .mono-res .por{margin-top:12px;font-size:14.5px;color:var(--muted)}
-.mono-res .alerta{border:1px solid #D9A3A3;background:#FBF1F1;color:#7A2222;border-radius:10px;padding:16px 18px;font-size:15.5px}
+.mono-res .alerta{border:1px solid #D9A3A3;background:#FBF1F1;color:#7A2222;border-radius:12px;padding:16px 18px;font-size:15.5px}
 .mono-res .alerta b{display:block;font-size:17px;margin-bottom:4px}
+.mono-res .sigue{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:15px;color:var(--navy);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:10px 18px;cursor:pointer}
 
-/* Botón flotante de WhatsApp */
-.wa{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:var(--body)}
-.wa-btn{display:flex;align-items:center;gap:9px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(11,31,58,.28);white-space:nowrap}
-.wa-btn:hover{background:var(--navy-2)}
-.wa-btn svg{width:22px;height:22px;flex:none}
-.wa-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(11,31,58,.22);padding:16px;width:min(300px,calc(100vw - 36px))}
-.wa-panel[hidden]{display:none}
-.wa-panel p{font-size:14px;color:var(--muted);margin-bottom:10px}
-.wa-panel a{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;color:var(--navy)}
-.wa-panel a:hover{border-color:var(--gold);background:#FBFAF6}
-.wa-panel a b{font-size:15px;white-space:nowrap}
-.wa-panel a small{font-size:13px;color:var(--muted)}
-@media (max-width:520px){.wa{right:12px;bottom:12px}.wa-btn{padding:12px}.wa-btn span{display:none}}
-@media print{.wa{display:none}}
-
-/* Calculadora de intereses */
-.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.calc-tabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap}
-.calc-tabs button:hover{border-color:var(--gold)}
-.calc-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.calc-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
-.calc-box iframe{display:block;width:100%;height:420px;border:0}
-.calc-tasa{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+/* Calculadora */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap;min-height:44px}
+.seg button[aria-selected="true"]{background:var(--paper-2);border-color:var(--gold)}
+.calc-tasa{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:14.5px;color:var(--muted);margin-bottom:16px}
 .calc-tasa b{color:var(--navy);font-variant-numeric:tabular-nums}
-@media (max-width:600px){.calc-box{padding:18px}}
+#calcFrame{display:block;width:100%;height:420px;border:0}
 
-/* Vencimientos */
-.venc h3{font-size:18px}
-.venc .sub{font-size:14px;color:var(--muted);margin-top:-6px}
-.venc table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
-.venc th{text-align:left;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#8A6A1E;font-weight:700;padding:6px 0;border-bottom:1px solid var(--line)}
-.venc td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.venc tr:last-child td{border-bottom:0}
-.venc th:last-child,.venc td:last-child{text-align:right;font-weight:600;color:var(--navy);white-space:nowrap}
+/* Servicios */
+.svcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.svc .ico{width:48px;height:48px;border-radius:12px;background:var(--paper-2);color:var(--navy);display:grid;place-items:center}
+.svc h3{font-family:var(--body);font-size:19px;font-weight:700;color:var(--navy)}
+.svc p{font-size:15px;color:var(--muted)}
+.svc button{margin-top:auto;align-self:flex-start;font:inherit;font-size:14.5px;font-weight:600;color:var(--navy);background:none;border:0;border-bottom:1.5px solid var(--gold);padding:8px 0 2px;cursor:pointer}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.paso{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.paso span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:15px}
+.paso b{display:block;color:var(--navy);font-size:16px}
 
-/* Noticias */
-.news{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
-.news a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 24px;text-decoration:none;border-top:1px solid var(--line)}
+/* Guías */
+.guias-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:14.5px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;min-height:42px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.flechas{display:flex;gap:8px}
+.flechas button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.flechas button:hover{border-color:var(--gold)}
+.carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.carril .car{flex:0 0 clamp(210px,24%,250px);scroll-snap-align:start}
+.car{aspect-ratio:4/5;background:var(--navy);color:#fff;border-radius:14px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;border:1px solid var(--navy)}
+.car::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(201,162,75,.35)}
+.car:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,31,58,.25)}
+.car[hidden]{display:none}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--gold);border-radius:6px;padding:3px 10px}
+.car h3{font-family:var(--display);font-size:24px;line-height:1.12}
+.car .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--gold-soft);position:relative;z-index:1}
+
+/* Novedades */
+.news{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.news a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 22px;text-decoration:none;border-top:1px solid var(--line)}
 .news a:first-child{border-top:0}
 .news a:hover{background:#FBF8F0}
-.news .src{font-size:12.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8A6A1E}
+.news:not(.todas) a:nth-child(n+5){display:none}
+.news .src{font-size:13px;font-weight:700;color:var(--gold-ink)}
 .news .ttl{font-weight:600;color:var(--navy)}
 .news .dt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sources{margin-top:20px}
-.sources .card{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 22px;text-decoration:none}
-.sources .card:hover{border-color:var(--gold)}
-.sources b{color:var(--navy)}
-.sources span{font-size:14px;color:var(--muted)}
-.sources .card>span:last-child{white-space:nowrap}
-.fine{margin-top:16px;font-size:14px;color:var(--muted)}
+.news-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.news-pie button{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.news-pie .fuentes{font-size:14px;color:var(--muted)}
+.news-pie .fuentes a{color:var(--navy);font-weight:600}
 
 /* Contacto */
 .contact{background:var(--navy);color:#fff}
 .contact .head h2{color:#fff}
-.contact .head .eyebrow{color:var(--gold)}
 .contact .head p{color:#C3CCDA}
-.contact .card{background:var(--navy-2);border-color:rgba(201,162,75,.4)}
-.contact .card h3{color:var(--gold);font-size:14px;letter-spacing:2px;text-transform:uppercase}
-.contact .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr)}
-.contact .card{padding:24px}
-.contact .card p,.contact .card a{color:#fff;font-size:16.5px;font-weight:500;white-space:nowrap}
-.contact .card small{color:#C3CCDA;font-size:14px}
+.personas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.persona{background:var(--navy-2);border:1px solid rgba(201,162,75,.4);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.persona .n{font-size:clamp(16px,2.2vw,19px);font-weight:600;white-space:nowrap}
+.persona .n small{display:block;color:var(--gold);font-size:14px;font-weight:500}
+.persona .bts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--gold);white-space:nowrap;min-height:46px}
+.btn.solid{background:var(--gold);color:var(--navy)}
+.btn.solid:hover{background:var(--gold-soft)}
+.btn.ghost{color:var(--gold)}
+.btn.ghost:hover{background:rgba(201,162,75,.12)}
+.btn svg{width:18px;height:18px}
+.otros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.otro{border-top:1px solid rgba(201,162,75,.35);padding-top:14px;font-size:15px;color:#C3CCDA}
+.otro b{display:block;color:var(--gold);font-size:13.5px;font-weight:600;margin-bottom:2px}
+.otro a{color:#fff;text-decoration:none;font-weight:500;font-size:clamp(13px,3.6vw,16px);white-space:nowrap}
+.otro a:hover{text-decoration:underline}
 footer{background:#081629;color:#9AA7BA;font-size:14px;padding:22px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr}
-  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* WhatsApp */
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-btn{display:flex;align-items:center;gap:9px;background:var(--navy);color:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:12px 18px 12px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(11,31,58,.3);white-space:nowrap}
+.wa-btn svg{width:22px;height:22px}
+.wa-panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgba(11,31,58,.25);padding:16px;width:min(310px,calc(100vw - 24px))}
+.wa-panel[hidden]{display:none}
+.wa-panel p{font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.wa-panel p b{color:var(--navy)}
+.wa-panel a{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;color:var(--navy)}
+.wa-panel a:hover{border-color:var(--gold);background:#FBFAF6}
+.wa-panel a b{font-size:15px;white-space:nowrap}
+.wa-panel a small{font-size:13px;color:var(--muted)}
+
+/* Barra inferior (celular) */
+.barra{display:none}
+@media (max-width:760px){
+  .top nav a{display:none}
+  .barra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--navy);border-top:1px solid rgba(201,162,75,.4);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .barra button{background:none;border:0;color:#DCE3EE;font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;min-height:52px}
+  .barra button svg{width:22px;height:22px;color:var(--gold)}
+  body{padding-bottom:72px}
+  .wa{bottom:84px;right:14px}
+  .wa-btn{width:56px;height:56px;padding:0;justify-content:center;background:var(--navy);border:2px solid var(--gold);color:var(--gold);box-shadow:0 6px 18px rgba(11,31,58,.35)}
+  .wa-btn svg{width:28px;height:28px}
+  .wa-btn span{display:none}
+}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .svcs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .contact .grid{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  .g4,.g3,.g2{grid-template-columns:1fr}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .brand span{font-size:19px}
+  .hero{padding:36px 0 44px}
+  .mostrador{padding:18px;border-radius:16px}
+  .accesos{gap:10px}
+  .acc{padding:14px 12px;min-height:118px}
+  .acc small{display:none}
   section{padding:52px 0}
-  .hero{padding:48px 0 56px}
-  .news a{grid-template-columns:1fr;gap:4px}
-  .top{position:static}
-  .contact .card a{font-size:clamp(12.5px,3.9vw,16.5px)}
+  .panel{padding:20px 16px}
+  .svcs,.g3,.personas,.otros,.pasos{grid-template-columns:1fr}
+  .news a{grid-template-columns:1fr;gap:4px;padding:14px 16px}
+  .carril .car{flex-basis:72%}
+  .flechas{display:none}
 }
+@media print{.wa,.barra,.top nav{display:none}}
 </style>
 </head>
 <body>
@@ -223,13 +323,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span><b>SM</b> Estudio Contable</span>
     </a>
     <nav aria-label="Secciones">
+      <a href="#herramientas">Herramientas</a>
       <a href="#servicios">Servicios</a>
       <a href="#carruseles">Guías</a>
-      <a href="#vencimientos">Vencimientos</a>
-      <a href="#noticias">Noticias</a>
-      <a href="#calculadora">Calculadora</a>
-      <a href="#monotributo">Monotributo</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#noticias">Novedades</a>
+      <button type="button" class="pill" data-wa="">Consultar</button>
     </nav>
   </div>
 </header>
@@ -238,106 +336,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Servicios contables e impositivos · Catamarca</p>
-        <h1>Tus números en orden, <em>tus impuestos al día</em>.</h1>
-        <p class="lead">Acompañamos a monotributistas, profesionales, comercios y sociedades en impuestos, sueldos, balances y trámites societarios.</p>
-        <div class="cta">
-          <a class="btn solid" href="#contacto">Hacer una consulta</a>
-          <a class="btn ghost" href="#servicios">Ver servicios</a>
+        <p class="lugar">Servicios contables e impositivos · Catamarca</p>
+        <h1>Tus números en orden, tus impuestos al día.</h1>
+        <p class="lead">Acompañamos a monotributistas, profesionales, comercios y sociedades con atención personalizada, en Catamarca y de forma remota.</p>
+        <div class="profs">
+          <div class="prof"><span class="av">MB</span><span><b>CP María Belén Molas Lencina</b> <small>· MP 2069</small></span></div>
+          <div class="prof"><span class="av">FS</span><span><b>CP Facundo Damián Sampayo</b> <small>· MP 2068</small></span></div>
         </div>
       </div>
-      <aside class="seal" aria-label="Profesionales a cargo">
-        <div>
-          <p class="who">CP María Belén Molas Lencina</p>
-          <p class="mp">MP 2069</p>
+      <div class="mostrador">
+        <h2>¿Qué necesitás hoy?</h2>
+        <p>Elegí una opción y te llevamos directo.</p>
+        <div class="accesos">
+          <button type="button" class="acc" data-ir="vencimientos">
+            <span class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg></span>
+            <b>Ver qué me vence</b><small>Con el último número de tu CUIT</small>
+          </button>
+          <button type="button" class="acc" data-ir="monotributo">
+            <span class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg></span>
+            <b>Calcular mi monotributo</b><small>Categoría y cuota mensual</small>
+          </button>
+          <button type="button" class="acc" data-ir="calculadora">
+            <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
+            <b>Calcular intereses</b><small>Por pagos fuera de término</small>
+          </button>
+          <button type="button" class="acc wa-acc" data-wa="">
+            <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+            <b>Hablar con un contador</b><small>Por WhatsApp, sin vueltas</small>
+          </button>
         </div>
-        <hr>
-        <div>
-          <p class="who">CP Facundo Damián Sampayo</p>
-          <p class="mp">MP 2068</p>
-        </div>
-        <hr>
-        <div>
-          <p class="how-t">Cómo trabajamos</p>
-          <p class="how">Consulta inicial, diagnóstico de tu situación fiscal y un plan de trabajo claro, con vencimientos avisados a tiempo.</p>
-        </div>
-        <hr>
-        <p class="place">San Fernando del Valle de Catamarca · Instagram @estudio.contable.cat</p>
-      </aside>
+      </div>
     </div>
   </div>
 
-  <section id="servicios" class="alt">
+  <section id="herramientas" class="alt">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Servicios</p>
-        <h2>Cuatro áreas, un solo estudio</h2>
-        <p>Trabajamos con atención personalizada y seguimiento mensual de cada cliente.</p>
+        <h2>Herramientas gratuitas</h2>
+        <p>Resolvé las dudas más frecuentes en un minuto, con datos oficiales de ARCA.</p>
       </div>
-      <div class="grid g4">
-        <article class="card svc">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></svg>
-          <h3>Impuestos</h3>
-          <p>Monotributo (altas, recategorizaciones y bajas), IVA, Ganancias, Bienes Personales e Ingresos Brutos. Declaraciones juradas y planes de pago.</p>
-        </article>
-        <article class="card svc">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.900 6.500 5.500"/><path d="M17 8h5M19.500 5.500v5"/></svg>
-          <h3>Sueldos</h3>
-          <p>Liquidación de haberes, recibos, cargas sociales (F. 931), altas y bajas de personal y libro de sueldos.</p>
-        </article>
-        <article class="card svc">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
-          <h3>Balances</h3>
-          <p>Estados contables, registraciones, certificaciones de ingresos e informes para bancos y organismos.</p>
-        </article>
-        <article class="card svc">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01"/></svg>
-          <h3>Sociedades</h3>
-          <p>Constitución de sociedades, inscripciones, libros societarios y asesoramiento sobre la figura que más conviene.</p>
-        </article>
+      <div class="tabs" role="tablist" aria-label="Herramientas">
+        <button type="button" role="tab" id="t-vencimientos" aria-controls="vencimientos" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mis vencimientos</button>
+        <button type="button" role="tab" id="t-monotributo" aria-controls="monotributo" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Simulador de Monotributo</button>
+        <button type="button" role="tab" id="t-calculadora" aria-controls="calculadora" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Calculadora de intereses</button>
       </div>
-    </div>
-  </section>
 
-  <section id="carruseles">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Guías y carruseles</p>
-        <h2>Todo lo que publicamos en Instagram</h2>
-        <p>Cada guía explica un tema en pocas placas. Tocá una para verla o descargarla en PDF.</p>
-      </div>
-      <!-- CARRUSELES:INICIO (agregar acá cada guía nueva; los PDF van en la carpeta guias/) -->
-      <div class="grid g3">
-        <a class="card car" href="guias/modulo-1-que-es-el-monotributo.pdf"><span class="tag">Monotributo</span><h3>Qué es el monotributo</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/modulo-2-alta-y-facturacion.pdf"><span class="tag">Monotributo</span><h3>Alta y facturación</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/modulo-3-recategorizacion.pdf"><span class="tag">Monotributo</span><h3>Recategorización</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/modulo-4-gestion-mensual.pdf"><span class="tag">Monotributo</span><h3>Gestión mensual</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/modulo-5-ingresos-brutos.pdf"><span class="tag">Monotributo</span><h3>Ingresos Brutos</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/modulo-6-pasar-al-regimen-general.pdf"><span class="tag">Monotributo</span><h3>Pasar al régimen general</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/exportacion-de-servicios.pdf"><span class="tag">Impuestos</span><h3>Exportación de servicios</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/colaboradores-padic.pdf"><span class="tag">Sociedades</span><h3>Colaboradores (PADIC)</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/ganancias-simplificada.pdf"><span class="tag">Ganancias</span><h3>Ganancias simplificada</h3><span class="go">Ver o descargar PDF →</span></a>
-        <a class="card car" href="guias/facturacion-2026.pdf"><span class="tag">Facturación</span><h3>Facturación 2026: lo que cambió</h3><span class="go">Ver o descargar PDF →</span></a>
-      </div>
-      <!-- CARRUSELES:FIN -->
-    </div>
-  </section>
-
-  <section id="vencimientos" class="alt">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Vencimientos</p>
-        <h2>Agenda de ARCA · diciembre 2026</h2>
-        <p>Fechas según la terminación de tu CUIT. Fuente: agenda oficial de vencimientos de ARCA.</p>
-      </div>
-      <div class="tool" id="misVencimientos">
-        <h3>¿Qué vence en mi CUIT?</h3>
-        <p class="como"><b>Cómo se usa:</b> tocá el último número de tu CUIT y te mostramos solo las fechas que te tocan este mes, ordenadas de la más próxima a la más lejana.</p>
+      <div class="panel" id="vencimientos" role="tabpanel" aria-labelledby="t-vencimientos">
+        <h3>Agenda de ARCA · diciembre 2026</h3>
+        <p class="como">Elegí el último número de tu CUIT y los impuestos que pagás: te armamos tu calendario del mes.</p>
+        <p class="paso-t">1 · Último número de tu CUIT</p>
         <div class="digitos" role="group" aria-label="Último número del CUIT">
           <button type="button" aria-pressed="false">0</button><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button>
         </div>
+        <p class="paso-t">2 · ¿Qué pagás? <span style="font-weight:400;color:var(--muted)">(tocá para sacar o agregar)</span></p>
+        <div class="imp-chips" id="vImp" role="group" aria-label="Impuestos que pagás"></div>
         <div class="mis-venc" id="misVencLista" aria-live="polite"></div>
-      </div>
+        <details class="agenda">
+          <summary>Ver la agenda completa del mes</summary>
       <!-- VENCIMIENTOS:INICIO (se reemplaza cada mes) -->
       <div class="grid g3">
         <article class="card venc"><h3>Autónomos</h3><p class="sub">Pago mensual</p><table><thead><tr><th>Terminación de CUIT</th><th>Vence</th></tr></thead><tbody><tr><td>0, 1, 2 y 3</td><td>09/12</td></tr><tr><td>4, 5 y 6</td><td>10/12</td></tr><tr><td>7, 8 y 9</td><td>11/12</td></tr></tbody></table></article>
@@ -348,59 +403,132 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="card venc"><h3>Monotributo</h3><p class="sub">Pago mensual</p><table><thead><tr><th>Terminación de CUIT</th><th>Vence</th></tr></thead><tbody><tr><td>Todas</td><td>21/12</td></tr></tbody></table></article>
       </div>
       <!-- VENCIMIENTOS:FIN -->
-      <p class="fine">Verificá siempre en <a href="https://www.argentina.gob.ar/arca/vencimientos">argentina.gob.ar/arca/vencimientos</a>: las fechas pueden prorrogarse.</p>
+        </details>
+        <p class="fine">Verificá siempre en <a href="https://www.argentina.gob.ar/arca/vencimientos">argentina.gob.ar/arca/vencimientos</a>: las fechas pueden prorrogarse.</p>
+      </div>
+
+      <div class="panel" id="monotributo" role="tabpanel" aria-labelledby="t-monotributo" hidden>
+        <h3>¿En qué categoría de Monotributo estoy?</h3>
+        <p class="como">Completá tu actividad y lo que facturaste en los <b>últimos 12 meses</b>, y tocá <b>Calcular</b>. Cuadro oficial de ARCA <span id="monoVig"></span>.</p>
+        <form class="mono-form" id="monoForm" onsubmit="return false">
+          <div><label for="mAct">Actividad</label>
+            <select id="mAct"><option value="servicios">Servicios</option><option value="bienes">Venta de cosas muebles</option></select></div>
+          <div><label for="mIng">Ingresos brutos de los últimos 12 meses</label>
+            <input type="text" id="mIng" inputmode="decimal" placeholder="Ej.: 18.500.000" autocomplete="off"></div>
+          <details class="mono-mas">
+            <summary>Más datos <small>(local, luz, alquiler, obra social)</small></summary>
+            <div class="mono-form">
+              <div><label for="mSup">Superficie afectada <small>m², si tenés local</small></label>
+                <input type="text" id="mSup" inputmode="decimal" placeholder="Ej.: 40" autocomplete="off"></div>
+              <div><label for="mEne">Energía eléctrica anual <small>kWh, si tenés local</small></label>
+                <input type="text" id="mEne" inputmode="decimal" placeholder="Ej.: 4.500" autocomplete="off"></div>
+              <div><label for="mAlq">Alquileres de los últimos 12 meses <small>si alquilás el local</small></label>
+                <input type="text" id="mAlq" inputmode="decimal" placeholder="Ej.: 2.400.000" autocomplete="off"></div>
+              <div id="mPreWrap" hidden><label for="mPre">Precio unitario más alto que vendés <small>opcional</small></label>
+                <input type="text" id="mPre" inputmode="decimal" placeholder="Ej.: 350.000" autocomplete="off"></div>
+              <div><label for="mAdh">Adherentes a la obra social <small>familiares a cargo</small></label>
+                <input type="number" id="mAdh" min="0" max="20" value="0"></div>
+              <div class="mono-checks">
+                <label><input type="checkbox" id="mDep"> Trabajo en relación de dependencia o aporto a otra caja previsional.</label>
+                <label><input type="checkbox" id="mJub"> Soy jubilado/a.</label>
+                <label><input type="checkbox" id="mPob"> Mi actividad está en una localidad de hasta 40.000 habitantes.</label>
+              </div>
+            </div>
+          </details>
+          <div class="mono-acciones"><button type="button" class="cla" id="mLimpiar">Limpiar</button><button type="button" class="pri" id="mCalcular">Calcular</button></div>
+        </form>
+        <div class="mono-res" id="monoRes" aria-live="polite"></div>
+        <p class="fine">Simulación orientativa. Hay casos especiales (locación de hasta 2 inmuebles, trabajadores promovidos, efectores sociales) que no pagan algunos componentes: consultanos por tu caso.</p>
+      </div>
+
+      <div class="panel" id="calculadora" role="tabpanel" aria-labelledby="t-calculadora" hidden>
+        <h3>Calculadora de intereses</h3>
+        <p class="como">Intereses resarcitorios y punitorios de obligaciones impositivas y de la seguridad social, desde marzo de 1993, con las mismas fórmulas y tasas que la calculadora oficial de ARCA.</p>
+        <p class="calc-tasa" id="calcTasa"></p>
+        <div class="seg" role="tablist" aria-label="Tipo de cálculo">
+          <button type="button" role="tab" aria-selected="true" data-tipo="resar">Resarcitorios</button>
+          <button type="button" role="tab" aria-selected="false" data-tipo="puni">Punitorios</button>
+          <button type="button" role="tab" aria-selected="false" data-tipo="comb">Ambos</button>
+          <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
+        </div>
+        <iframe id="calcFrame" title="Calculadora de intereses" data-src="calculadora/calc.html?tipo=resar&v=6"></iframe>
+        <p class="fine">Resultado orientativo. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
+      </div>
     </div>
   </section>
-  <script>
-  (function(){
-    var caja = document.getElementById("misVencimientos");
-    if (!caja) return;
-    var botones = caja.querySelectorAll(".digitos button");
-    var lista = document.getElementById("misVencLista");
-    var titulo = (document.querySelector("#vencimientos h2") || {}).textContent || "";
-    var anio = (titulo.match(/(\d{4})/) || [])[1] || String(new Date().getFullYear());
-    function aplica(etiqueta, d){
-      var t = etiqueta.toLowerCase();
-      if (/\btod[ao]s\b/.test(t)) return true;
-      var nums = t.match(/\d/g) || [];
-      return nums.indexOf(String(d)) >= 0;
-    }
-    function mostrar(d){
-      var items = [];
-      document.querySelectorAll("#vencimientos article.venc").forEach(function(card){
-        var nombre = card.querySelector("h3").textContent;
-        var sub = (card.querySelector(".sub") || {}).textContent || "";
-        card.querySelectorAll("tbody tr").forEach(function(tr){
-          var td = tr.querySelectorAll("td"); if (td.length < 2) return;
-          var etiqueta = td[0].textContent, fecha = td[1].textContent.trim();
-          if (!aplica(etiqueta, d)) return;
-          var extra = etiqueta.indexOf("·") >= 0 ? etiqueta.split("·")[0].trim() : sub;
-          var p = fecha.split("/"), orden = anio + p[1] + p[0];
-          items.push({fecha: fecha, nombre: nombre, extra: extra, orden: orden});
-        });
-      });
-      items.sort(function(a, b){ return a.orden < b.orden ? -1 : a.orden > b.orden ? 1 : 0; });
-      var hoy = new Date(), hoyN = String(hoy.getFullYear()) + ("0" + (hoy.getMonth() + 1)).slice(-2) + ("0" + hoy.getDate()).slice(-2);
-      if (!items.length) { lista.innerHTML = "<p>No hay vencimientos para esa terminación en la agenda de este mes.</p>"; return; }
-      lista.innerHTML = "<ul>" + items.map(function(i){
-        return '<li class="' + (i.orden < hoyN ? "pasado" : "") + '"><span class="fecha">' + i.fecha + '</span><span class="que">' + i.nombre + '<small>' + i.extra + (i.orden < hoyN ? " · ya venció" : "") + '</small></span></li>';
-      }).join("") + "</ul>";
-    }
-    botones.forEach(function(b){
-      b.addEventListener("click", function(){
-        botones.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        mostrar(b.textContent.trim()); gcEvento("mis-vencimientos");
-      });
-    });
-  })();
-  </script>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <h2>En qué podemos ayudarte</h2>
+        <p>Cuatro áreas de trabajo, con seguimiento mensual de cada cliente.</p>
+      </div>
+      <div class="svcs">
+        <article class="svc">
+          <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></svg></span>
+          <h3>Impuestos</h3>
+          <p>Monotributo, IVA, Ganancias, Bienes Personales e Ingresos Brutos. Declaraciones juradas y planes de pago.</p>
+          <button type="button" data-wa="impuestos">Consultar →</button>
+        </article>
+        <article class="svc">
+          <span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M17 8h5M19.5 5.5v5"/></svg></span>
+          <h3>Sueldos</h3>
+          <p>Liquidación de haberes, recibos, cargas sociales (F. 931) y altas y bajas de personal.</p>
+          <button type="button" data-wa="sueldos">Consultar →</button>
+        </article>
+        <article class="svc">
+          <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+          <h3>Balances</h3>
+          <p>Estados contables, certificaciones de ingresos e informes para bancos y organismos.</p>
+          <button type="button" data-wa="balances">Consultar →</button>
+        </article>
+        <article class="svc">
+          <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg></span>
+          <h3>Sociedades</h3>
+          <p>Constitución, inscripciones, libros societarios y elección de la figura que más conviene.</p>
+          <button type="button" data-wa="sociedades">Consultar →</button>
+        </article>
+      </div>
+      <div class="pasos">
+        <div class="paso"><span>1</span><p><b>Consulta inicial</b>Nos contás tu situación.</p></div>
+        <div class="paso"><span>2</span><p><b>Diagnóstico</b>Revisamos tu situación fiscal.</p></div>
+        <div class="paso"><span>3</span><p><b>Plan de trabajo</b>Con vencimientos avisados a tiempo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carruseles" class="alt">
+    <div class="wrap">
+      <div class="guias-top">
+        <div class="head" style="margin:0">
+          <h2>Guías para descargar</h2>
+          <p>Las mismas que publicamos en Instagram, en PDF.</p>
+        </div>
+        <div class="flechas"><button type="button" id="gAnt" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="gSig" aria-label="Siguiente"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="chips" id="gChips" role="group" aria-label="Filtrar guías"></div>
+      <!-- CARRUSELES:INICIO (agregar acá cada guía nueva; los PDF van en la carpeta guias/) -->
+      <div class="carril" id="gCarril" tabindex="0" aria-label="Guías">
+        <a class="car" href="guias/modulo-1-que-es-el-monotributo.pdf"><span class="tag">Monotributo</span><h3>Qué es el monotributo</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/modulo-2-alta-y-facturacion.pdf"><span class="tag">Monotributo</span><h3>Alta y facturación</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/modulo-3-recategorizacion.pdf"><span class="tag">Monotributo</span><h3>Recategorización</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/modulo-4-gestion-mensual.pdf"><span class="tag">Monotributo</span><h3>Gestión mensual</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/modulo-5-ingresos-brutos.pdf"><span class="tag">Monotributo</span><h3>Ingresos Brutos</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/modulo-6-pasar-al-regimen-general.pdf"><span class="tag">Monotributo</span><h3>Pasar al régimen general</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/exportacion-de-servicios.pdf"><span class="tag">Impuestos</span><h3>Exportación de servicios</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/colaboradores-padic.pdf"><span class="tag">Sociedades</span><h3>Colaboradores (PADIC)</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/ganancias-simplificada.pdf"><span class="tag">Ganancias</span><h3>Ganancias simplificada</h3><span class="go">Ver o descargar PDF →</span></a>
+        <a class="car" href="guias/facturacion-2026.pdf"><span class="tag">Facturación</span><h3>Facturación 2026: lo que cambió</h3><span class="go">Ver o descargar PDF →</span></a>
+      </div>
+      <!-- CARRUSELES:FIN -->
+    </div>
+  </section>
 
   <section id="noticias">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Noticias</p>
-        <h2>Actualidad impositiva y contable</h2>
-        <p>Titulares de los portales que seguimos. Cada uno abre la nota completa en el sitio que la publicó.</p>
+        <h2>Novedades impositivas</h2>
+        <p>Los últimos titulares de los portales que seguimos. Cada uno abre la nota en el sitio que la publicó.</p>
       </div>
       <!-- NOTICIAS:INICIO (la actualización diaria reemplaza este bloque; máximo 12 titulares, el más nuevo arriba) -->
       <div class="news">
@@ -414,183 +542,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a href="https://www.ignacioonline.com.ar/saeoep-escala-salarial-de-noviembre-2026-para-el-cct-88-90/"><span class="src">Ignacio Online</span><span class="ttl">SAEOEP: escala salarial de noviembre 2026 para el CCT 88/90</span><span class="dt">01/12/2026</span></a>
       </div>
       <!-- NOTICIAS:FIN -->
-      <div class="grid g2 sources">
-        <a class="card" href="https://www.ignacioonline.com.ar"><span><b>Ignacio Online</b><br><span>ignacioonline.com.ar</span></span><span>Ir →</span></a>
-        <a class="card" href="https://blogdelcontador.com.ar"><span><b>Blog del Contador</b><br><span>blogdelcontador.com.ar</span></span><span>Ir →</span></a>
+      <div class="news-pie">
+        <button type="button" id="nMas" aria-expanded="false">Ver más titulares</button>
+        <p class="fuentes">Fuentes: <a href="https://www.ignacioonline.com.ar">Ignacio Online</a> y <a href="https://blogdelcontador.com.ar">Blog del Contador</a>. Los titulares pertenecen a sus medios. Última actualización: 02/12/2026.</p>
       </div>
-      <p class="fine">Los titulares pertenecen a sus respectivos medios. Última actualización: 02/12/2026.</p>
     </div>
   </section>
-
-  <section id="calculadora" class="alt">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Herramientas</p>
-        <h2>Calculadora de intereses</h2>
-        <p>Intereses resarcitorios y punitorios de obligaciones impositivas y de la seguridad social, desde marzo de 1993. Usa las mismas fórmulas y tasas que la calculadora oficial de ARCA y se sincroniza con ella todos los días.</p>
-        <p class="calc-tasa" id="calcTasa"></p>
-      </div>
-      <div class="calc-tabs" role="tablist" aria-label="Tipo de cálculo">
-        <button type="button" role="tab" aria-selected="true" data-tipo="resar">Resarcitorios</button>
-        <button type="button" role="tab" aria-selected="false" data-tipo="puni">Punitorios</button>
-        <button type="button" role="tab" aria-selected="false" data-tipo="comb">Resarcitorios y punitorios</button>
-        <button type="button" role="tab" aria-selected="false" data-tipo="tasas">Evolución de tasas</button>
-      </div>
-      <div class="calc-box">
-        <iframe id="calcFrame" src="calculadora/calc.html?tipo=resar&v=6" title="Calculadora de intereses" loading="lazy"></iframe>
-      </div>
-      <p class="fine">Resultado orientativo, calculado con el procedimiento y las tasas publicados por ARCA. Para pagar, verificá siempre el importe en los sistemas de ARCA.</p>
-    </div>
-  </section>
-  <script>
-  (function(){
-    var frame = document.getElementById("calcFrame");
-    var tabs = document.querySelectorAll(".calc-tabs button");
-    tabs.forEach(function(b){
-      b.addEventListener("click", function(){
-        tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
-        frame.src = "calculadora/calc.html?v=6&tipo=" + b.dataset.tipo; gcEvento("calculadora-pestana-" + b.dataset.tipo);
-      });
-    });
-    window.addEventListener("message", function(e){
-      if (e.source === frame.contentWindow && e.data && e.data.calcAltura) frame.style.height = (e.data.calcAltura + 4) + "px";
-      if (e.source === frame.contentWindow && e.data && e.data.calcUso) gcEvento("calculadora-calcular-" + e.data.calcUso);
-    });
-    fetch("calculadora/arca/info.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(i){
-      document.getElementById("calcTasa").innerHTML =
-        "<span>Tasa resarcitoria vigente: <b>" + String(i.resarcitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
-        "<span>Tasa punitoria vigente: <b>" + String(i.punitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
-        "<span>Desde el " + i.resarcitorios.desde + "</span>";
-    }).catch(function(){});
-  })();
-  </script>
-
-  <section id="monotributo">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Herramientas</p>
-        <h2>Simulador de categoría de Monotributo</h2>
-        <p>Averiguá en qué categoría te corresponde estar y cuánto pagás por mes, con el cuadro oficial de ARCA <span id="monoVig"></span>.</p>
-      </div>
-      <div class="tool">
-        <p class="como" style="margin-top:0"><b>Cómo se usa:</b> elegí tu actividad y cargá los datos de los <b>últimos 12 meses</b>: lo que facturaste (ingresos brutos), los metros del local, la luz consumida y los alquileres pagados. Si no tenés local o no pagás alquiler, dejá esos campos vacíos. Después tocá <b>Calcular</b>. La categoría es la más baja en la que entran todos tus datos.</p>
-        <form class="mono-form" id="monoForm" onsubmit="return false">
-          <div><label for="mAct">Actividad</label>
-            <select id="mAct"><option value="servicios">Servicios</option><option value="bienes">Venta de cosas muebles</option></select></div>
-          <div><label for="mIng">Ingresos brutos de los últimos 12 meses</label>
-            <input type="text" id="mIng" inputmode="decimal" placeholder="Ej.: 18.500.000" autocomplete="off"></div>
-          <div><label for="mSup">Superficie afectada <small>(m², opcional)</small></label>
-            <input type="text" id="mSup" inputmode="decimal" placeholder="Ej.: 40" autocomplete="off"></div>
-          <div><label for="mEne">Energía eléctrica anual <small>(kWh, opcional)</small></label>
-            <input type="text" id="mEne" inputmode="decimal" placeholder="Ej.: 4.500" autocomplete="off"></div>
-          <div><label for="mAlq">Alquileres de los últimos 12 meses <small>(opcional)</small></label>
-            <input type="text" id="mAlq" inputmode="decimal" placeholder="Ej.: 2.400.000" autocomplete="off"></div>
-          <div id="mPreWrap" hidden><label for="mPre">Precio unitario más alto que vendés <small>(opcional)</small></label>
-            <input type="text" id="mPre" inputmode="decimal" placeholder="Ej.: 350.000" autocomplete="off"></div>
-          <div><label for="mAdh">Adherentes a la obra social <small>(familiares a cargo)</small></label>
-            <input type="number" id="mAdh" min="0" max="20" value="0"></div>
-          <div class="mono-checks">
-            <label><input type="checkbox" id="mDep"> Trabajo en relación de dependencia o aporto a otra caja previsional (no pago jubilación ni obra social en el monotributo).</label>
-            <label><input type="checkbox" id="mJub"> Soy jubilado/a (no pago obra social en el monotributo).</label>
-            <label><input type="checkbox" id="mPob"> Mi actividad está en una localidad de hasta 40.000 habitantes (la superficie no se tiene en cuenta).</label>
-          </div>
-          <div class="mono-acciones"><button type="button" class="cla" id="mLimpiar">Limpiar</button><button type="button" class="pri" id="mCalcular">Calcular</button></div>
-        </form>
-        <div class="mono-res" id="monoRes" aria-live="polite"></div>
-      </div>
-      <p class="fine">Simulación orientativa con el cuadro oficial de ARCA, que se actualiza solo cuando ARCA publica valores nuevos. Hay casos especiales (por ejemplo, locación de hasta 2 inmuebles, trabajadores promovidos o efectores sociales) que no pagan algunos componentes. Consultanos para tu caso.</p>
-    </div>
-  </section>
-  <script>
-  (function(){
-    var DATOS = null;
-    var $ = function(id){ return document.getElementById(id); };
-    var res = $("monoRes");
-    function num(v){
-      v = String(v || "").trim().replace(/\s|\$/g, "");
-      if (!v) return 0;
-      if (v.indexOf(",") >= 0) v = v.replace(/\./g, "").replace(",", ".");
-      else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, "");
-      var n = parseFloat(v); return isNaN(n) ? NaN : n;
-    }
-    function pesos(n){ return "$ " + n.toLocaleString("es-AR", {minimumFractionDigits:2, maximumFractionDigits:2}); }
-    function miles(n){ return n.toLocaleString("es-AR", {maximumFractionDigits:2}); }
-    $("mAct").addEventListener("change", function(){ $("mPreWrap").hidden = this.value !== "bienes"; });
-    fetch("herramientas/monotributo.json", {cache:"no-cache"}).then(function(r){ return r.json(); }).then(function(d){
-      DATOS = d; $("monoVig").textContent = "(valores desde el " + d.vigencia + ")";
-    }).catch(function(){ res.innerHTML = '<div class="alerta">No se pudo cargar el cuadro de categorías. Probá de nuevo en un rato.</div>'; });
-
-    $("mLimpiar").addEventListener("click", function(){ $("monoForm").reset(); $("mPreWrap").hidden = true; res.innerHTML = ""; });
-    $("mCalcular").addEventListener("click", function(){
-      if (!DATOS) return;
-      gcEvento("monotributo-calcular");
-      var act = $("mAct").value, ing = num($("mIng").value), sup = num($("mSup").value), ene = num($("mEne").value),
-          alq = num($("mAlq").value), pre = act === "bienes" ? num($("mPre").value) : 0, adh = parseInt($("mAdh").value, 10) || 0,
-          dep = $("mDep").checked, jub = $("mJub").checked, pob = $("mPob").checked;
-      if (isNaN(ing) || isNaN(sup) || isNaN(ene) || isNaN(alq) || isNaN(pre)) { res.innerHTML = '<div class="alerta"><b>Revisá los datos</b>Cargá solo números (por ejemplo 18500000 o 18.500.000,50).</div>'; return; }
-      if (ing <= 0) { res.innerHTML = '<div class="alerta"><b>Falta un dato</b>Cargá los ingresos brutos de los últimos 12 meses.</div>'; return; }
-      if (pob) sup = 0;
-      var cats = DATOS.categorias, ult = cats[cats.length - 1];
-      var excl = [];
-      if (ing > ult.ingresos) excl.push("los ingresos brutos superan el máximo del régimen (" + pesos(ult.ingresos) + ")");
-      if (sup > ult.superficie) excl.push("la superficie supera los " + miles(ult.superficie) + " m²");
-      if (ene > ult.energia) excl.push("la energía consumida supera los " + miles(ult.energia) + " kWh");
-      if (alq > ult.alquileres) excl.push("los alquileres superan el máximo (" + pesos(ult.alquileres) + ")");
-      if (pre > ult.precio_unitario) excl.push("el precio unitario de venta supera el máximo (" + pesos(ult.precio_unitario) + ")");
-      if (excl.length) {
-        res.innerHTML = '<div class="alerta"><b>Con estos datos quedarías fuera del Monotributo</b>Porque ' + excl.join("; ") + '. En ese caso corresponde el Régimen General (IVA y Ganancias). Consultanos y lo vemos juntos.</div>';
-        return;
-      }
-      var cat = null, motivo = [];
-      for (var k = 0; k < cats.length; k++) {
-        var c = cats[k];
-        if (ing <= c.ingresos && sup <= c.superficie && ene <= c.energia && alq <= c.alquileres) { cat = c; break; }
-      }
-      var prev = cats[cats.indexOf(cat) - 1];
-      if (prev) {
-        if (ing > prev.ingresos) motivo.push("ingresos brutos");
-        if (sup > prev.superficie) motivo.push("superficie");
-        if (ene > prev.energia) motivo.push("energía eléctrica");
-        if (alq > prev.alquileres) motivo.push("alquileres");
-      }
-      var imp = act === "bienes" ? cat.imp_bienes : cat.imp_servicios;
-      var sipa = dep ? 0 : cat.sipa;
-      var os = (dep || jub) ? 0 : cat.obra_social * (1 + adh);
-      var total = imp + sipa + os;
-      var filas = '<tr><td>Impuesto integrado (' + (act === "bienes" ? "venta de cosas muebles" : "servicios") + ')</td><td>' + pesos(imp) + '</td></tr>' +
-        '<tr><td>Aporte jubilatorio (SIPA)' + (dep ? " · no corresponde" : "") + '</td><td>' + pesos(sipa) + '</td></tr>' +
-        '<tr><td>Obra social' + ((dep || jub) ? " · no corresponde" : (adh ? " (titular + " + adh + " adherente" + (adh > 1 ? "s" : "") + ")" : "")) + '</td><td>' + pesos(os) + '</td></tr>' +
-        '<tr class="tot"><td>Total mensual</td><td>' + pesos(total) + '</td></tr>';
-      res.innerHTML = '<div class="cat"><div class="letra">' + cat.categoria + '</div><div class="cuota">Te corresponde la categoría ' + cat.categoria + '<b>' + pesos(total) + '</b>de cuota mensual</div></div>' +
-        '<table>' + filas + '</table>' +
-        '<p class="por">' + (motivo.length ? "Lo que te ubica en esta categoría: " + motivo.join(", ") + "." : "Todos tus datos entran en la primera categoría.") +
-        " Límites de la categoría " + cat.categoria + ": ingresos hasta " + pesos(cat.ingresos) + ", superficie hasta " + miles(cat.superficie) + " m², energía hasta " + miles(cat.energia) + " kWh y alquileres hasta " + pesos(cat.alquileres) + ".</p>";
-    });
-  })();
-  </script>
 
   <section id="contacto" class="contact">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Contacto</p>
         <h2>Escribinos y coordinamos una consulta</h2>
-        <p>Atendemos en Catamarca y de forma remota.</p>
+        <p>Atendemos en Catamarca y de forma remota. Elegí con quién querés hablar.</p>
       </div>
-      <div class="grid g3">
-        <div class="card">
-          <h3>Teléfonos</h3>
-          <a href="tel:+543834931490">383 493-1490</a>
-          <a href="tel:+543834226019">383 422-6019</a>
+      <div class="personas">
+        <div class="persona">
+          <p class="n">CP María Belén Molas Lencina<small>MP 2069</small></p>
+          <div class="bts">
+            <a class="btn solid" data-wa-dir="5493834931490" href="https://wa.me/5493834931490" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+            <a class="btn ghost" href="tel:+543834931490"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>383 493-1490</a>
+          </div>
         </div>
-        <div class="card">
-          <h3>Mail</h3>
-          <a href="mailto:smestudiocontablecat@gmail.com">smestudiocontablecat@gmail.com</a>
+        <div class="persona">
+          <p class="n">CP Facundo Damián Sampayo<small>MP 2068</small></p>
+          <div class="bts">
+            <a class="btn solid" data-wa-dir="5493834226019" href="https://wa.me/5493834226019" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+            <a class="btn ghost" href="tel:+543834226019"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>383 422-6019</a>
+          </div>
         </div>
-        <div class="card">
-          <h3>Instagram</h3>
-          <a href="https://www.instagram.com/estudio.contable.cat/">@estudio.contable.cat</a>
-          <small>Guías y novedades todas las semanas</small>
-        </div>
+      </div>
+      <div class="otros">
+        <p class="otro"><b>Mail</b><a href="mailto:smestudiocontablecat@gmail.com">smestudiocontablecat@gmail.com</a></p>
+        <p class="otro"><b>Instagram</b><a href="https://www.instagram.com/estudio.contable.cat/">@estudio.contable.cat</a></p>
+        <p class="otro"><b>Dónde estamos</b>San Fernando del Valle de Catamarca</p>
       </div>
     </div>
   </section>
@@ -605,29 +589,255 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <div class="wa" id="wa">
   <div class="wa-panel" id="waPanel" hidden role="dialog" aria-label="Escribinos por WhatsApp">
-    <p>¿Con quién querés hablar?</p>
-    <a href="https://wa.me/5493834931490?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20SM%20Estudio%20Contable%20y%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener"><b>CP María Belén Molas Lencina</b><small>383 493-1490</small></a>
-    <a href="https://wa.me/5493834226019?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20SM%20Estudio%20Contable%20y%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener"><b>CP Facundo Damián Sampayo</b><small>383 422-6019</small></a>
+    <p id="waTema">¿Con quién querés hablar?</p>
+    <a data-num="5493834931490" href="https://wa.me/5493834931490" target="_blank" rel="noopener"><b>CP María Belén Molas Lencina</b><small>383 493-1490</small></a>
+    <a data-num="5493834226019" href="https://wa.me/5493834226019" target="_blank" rel="noopener"><b>CP Facundo Damián Sampayo</b><small>383 422-6019</small></a>
   </div>
-  <button type="button" class="wa-btn" id="waBtn" aria-expanded="false" aria-controls="waPanel" aria-label="Escribinos por WhatsApp">
+  <button type="button" class="wa-btn" id="waBtn" data-wa="" aria-expanded="false" aria-controls="waPanel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
     <span>Escribinos por WhatsApp</span>
   </button>
 </div>
-<script>
-(function(){
-  var btn = document.getElementById("waBtn"), panel = document.getElementById("waPanel");
-  function abrir(si){ panel.hidden = !si; btn.setAttribute("aria-expanded", si ? "true" : "false"); }
-  btn.addEventListener("click", function(e){ e.stopPropagation(); abrir(panel.hidden); });
-  document.addEventListener("click", function(e){ if (!panel.hidden && !document.getElementById("wa").contains(e.target)) abrir(false); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrir(false); });
-  panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ gcEvento("whatsapp-" + (a.href.indexOf("4931490") > 0 ? "maria-belen" : "facundo")); abrir(false); }); });
-})();
-</script>
-<!-- Contador de visitas (GoatCounter: sin cookies, sin datos personales) -->
+
+<nav class="barra" aria-label="Accesos rápidos">
+  <button type="button" data-ir="vencimientos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Vencimientos</button>
+  <button type="button" data-ir="monotributo"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Monotributo</button>
+  <button type="button" data-ir="carruseles"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg>Guías</button>
+  <button type="button" data-ir="calculadora"><svg class="i" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Intereses</button>
+</nav>
+
 <script>
 function gcEvento(nombre){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: nombre, title: nombre, event: true}); } catch(e) {} }
+{
+  var $ = function(id){ return document.getElementById(id); };
+  var guardar = function(k, v){ try { localStorage.setItem(k, v); } catch(e) {} };
+  var leer = function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } };
+
+  /* Pestañas de herramientas (y enlaces viejos #vencimientos, #monotributo, #calculadora) */
+  var PANELES = ["vencimientos", "monotributo", "calculadora"];
+  var frame = $("calcFrame");
+  function abrirPanel(id, desplazar){
+    PANELES.forEach(function(p){
+      $(p).hidden = p !== id;
+      $("t-" + p).setAttribute("aria-selected", p === id ? "true" : "false");
+    });
+    if (id === "calculadora" && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+    if (desplazar) $("herramientas").scrollIntoView({behavior: "smooth"});
+  }
+  PANELES.forEach(function(p){ $("t-" + p).addEventListener("click", function(){ abrirPanel(p); gcEvento("pestana-" + p); }); });
+  function ir(dest){
+    if (PANELES.indexOf(dest) >= 0) abrirPanel(dest, true);
+    else if ($(dest)) $(dest).scrollIntoView({behavior: "smooth"});
+  }
+  document.querySelectorAll("[data-ir]").forEach(function(b){ b.addEventListener("click", function(){ ir(b.dataset.ir); gcEvento("acceso-" + b.dataset.ir); }); });
+  function porHash(){ var h = location.hash.slice(1); if (PANELES.indexOf(h) >= 0) abrirPanel(h, true); }
+  window.addEventListener("hashchange", porHash); porHash();
+
+  /* Mis vencimientos: calendario del mes según CUIT e impuestos elegidos */
+  var botones = document.querySelectorAll(".digitos button"), lista = $("misVencLista");
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var COLORES = ["#0B1F3A","#C9A24B","#2F6FB0","#3C8C6E","#B5563C","#7A5AA6","#5A6678","#C2185B"];
+  var DSEM = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var titulo = (document.querySelector("#vencimientos h3") || {}).textContent || "";
+  var anio = +((titulo.match(/(\d{4})/) || [])[1] || new Date().getFullYear());
+  var mesTxt = (titulo.match(/·\s*(\w+)/) || [])[1] || "", mes = MESES.indexOf(mesTxt.toLowerCase());
+  var vCards = Array.prototype.slice.call(document.querySelectorAll("#vencimientos article.venc"));
+  var impuestos = vCards.map(function(c, i){ return {nombre: c.querySelector("h3").textContent, color: COLORES[i % COLORES.length]}; });
+  var digito = null, apagados = [];
+  try { apagados = JSON.parse(leer("sm-imp-off") || "[]"); } catch(e) { apagados = []; }
+  $("vImp").innerHTML = impuestos.map(function(m, i){
+    return '<button type="button" data-i="' + i + '" style="--c:' + m.color + '" aria-pressed="' + (apagados.indexOf(m.nombre) < 0) + '"><i></i>' + m.nombre + '</button>';
+  }).join("");
+  $("vImp").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = impuestos[+b.dataset.i].nombre, on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      apagados = apagados.filter(function(x){ return x !== n; }); if (!on) apagados.push(n);
+      guardar("sm-imp-off", JSON.stringify(apagados)); if (digito !== null) mostrar(digito);
+    });
+  });
+  function aplica(etiqueta, d){
+    var t = etiqueta.toLowerCase();
+    if (/\btod[ao]s\b/.test(t)) return true;
+    return (t.match(/\d/g) || []).indexOf(String(d)) >= 0;
+  }
+  function mostrar(d){
+    var items = [];
+    vCards.forEach(function(card, ci){
+      var imp = impuestos[ci]; if (apagados.indexOf(imp.nombre) >= 0) return;
+      var sub = (card.querySelector(".sub") || {}).textContent || "";
+      card.querySelectorAll("tbody tr").forEach(function(tr){
+        var td = tr.querySelectorAll("td"); if (td.length < 2) return;
+        var etiqueta = td[0].textContent, p = td[1].textContent.trim().split("/");
+        if (!aplica(etiqueta, d)) return;
+        items.push({imp: imp, extra: etiqueta.indexOf("·") >= 0 ? etiqueta.split("·")[0].trim() : sub, dia: new Date(anio, +p[1] - 1, +p[0])});
+      });
+    });
+    items.sort(function(a, b){ return a.dia - b.dia; });
+    if (!items.length) { lista.innerHTML = '<p class="vacio">No hay vencimientos este mes para esa terminación con los impuestos elegidos.</p>'; return; }
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var m = mes >= 0 ? mes : items[0].dia.getMonth(), primero = new Date(anio, m, 1), ult = new Date(anio, m + 1, 0).getDate();
+    var porDia = {}; items.forEach(function(it){ if (it.dia.getMonth() === m) (porDia[it.dia.getDate()] = porDia[it.dia.getDate()] || []).push(it); });
+    var cal = ["L","M","M","J","V","S","D"].map(function(x){ return '<span class="dn">' + x + '</span>'; }).join("");
+    for (var v = 0; v < (primero.getDay() + 6) % 7; v++) cal += "<span></span>";
+    for (var n = 1; n <= ult; n++) {
+      var f = new Date(anio, m, n), esHoy = +f === +hoy, cl = "d" + (esHoy ? " hoy" : "") + (f < hoy ? " ya" : "");
+      if (porDia[n]) {
+        cal += '<button type="button" class="' + cl + '" data-dia="' + n + '" aria-label="' + n + ' de ' + MESES[m] + ': ' + porDia[n].map(function(i){ return i.imp.nombre; }).join(", ") + '">' + n +
+          '<span class="pts">' + porDia[n].map(function(i){ return '<i style="--c:' + i.imp.color + '"></i>'; }).join("") + '</span></button>';
+      } else cal += '<span class="' + cl + '">' + n + '</span>';
+    }
+    var prox = null;
+    var filas = items.map(function(i){
+      var ya = i.dia < hoy, dias = Math.round((i.dia - hoy) / 864e5), esProx = !ya && !prox;
+      if (esProx) prox = i;
+      var estado = ya ? "Ya venció" : dias === 0 ? "Vence hoy" : dias === 1 ? "Mañana" : "En " + dias + " días";
+      var dd = ("0" + i.dia.getDate()).slice(-2) + "/" + ("0" + (i.dia.getMonth() + 1)).slice(-2);
+      return '<li data-dia="' + i.dia.getDate() + '" class="' + (ya ? "ya" : esProx ? "prox" : "") + '"><span class="f">' + dd + '<small>' + DSEM[i.dia.getDay()] + '</small></span>' +
+        '<span class="q"><i style="--c:' + i.imp.color + '"></i><span>' + i.imp.nombre + '<small>' + i.extra + '</small></span></span><span class="e">' + estado + '</span></li>';
+    }).join("");
+    lista.innerHTML = '<div class="mes"><p class="mt">' + MESES[m] + ' ' + anio + '</p><div class="dias">' + cal + '</div></div><ul class="linea">' + filas + '</ul>';
+    lista.querySelectorAll("button.d").forEach(function(b){
+      b.addEventListener("click", function(){
+        lista.querySelectorAll("button.d").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        lista.querySelectorAll(".linea li").forEach(function(li){ li.classList.toggle("marca", li.dataset.dia === b.dataset.dia); });
+        var li = lista.querySelector('.linea li[data-dia="' + b.dataset.dia + '"]'); if (li && window.innerWidth < 760) li.scrollIntoView({behavior: "smooth", block: "center"});
+      });
+    });
+  }
+  function elegir(b){
+    botones.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    digito = b.textContent.trim(); mostrar(digito); guardar("sm-cuit", digito);
+  }
+  botones.forEach(function(b){ b.addEventListener("click", function(){ elegir(b); gcEvento("mis-vencimientos"); }); });
+  var previo = leer("sm-cuit");
+  botones.forEach(function(b){ if (b.textContent.trim() === previo) elegir(b); });
+
+  /* Calculadora de intereses */
+  var segs = document.querySelectorAll(".seg button");
+  segs.forEach(function(b){
+    b.addEventListener("click", function(){
+      segs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      frame.src = "calculadora/calc.html?v=6&tipo=" + b.dataset.tipo; gcEvento("calculadora-pestana-" + b.dataset.tipo);
+    });
+  });
+  window.addEventListener("message", function(e){
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.calcAltura) frame.style.height = (e.data.calcAltura + 4) + "px";
+    if (e.data.calcUso) gcEvento("calculadora-calcular-" + e.data.calcUso);
+  });
+  fetch("calculadora/arca/info.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(i){
+    $("calcTasa").innerHTML =
+      "<span>Tasa resarcitoria vigente: <b>" + String(i.resarcitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
+      "<span>Tasa punitoria vigente: <b>" + String(i.punitorios.tasa_mensual).replace(".", ",") + " % mensual</b></span>" +
+      "<span>Desde el " + i.resarcitorios.desde + "</span>";
+  }).catch(function(){});
+
+  /* Simulador de monotributo */
+  var DATOS = null, res = $("monoRes");
+  function num(v){
+    v = String(v || "").trim().replace(/\s|\$/g, "");
+    if (!v) return 0;
+    if (v.indexOf(",") >= 0) v = v.replace(/\./g, "").replace(",", ".");
+    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, "");
+    var n = parseFloat(v); return isNaN(n) ? NaN : n;
+  }
+  function pesos(n){ return "$ " + n.toLocaleString("es-AR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function miles(n){ return n.toLocaleString("es-AR", {maximumFractionDigits: 2}); }
+  $("mAct").addEventListener("change", function(){ $("mPreWrap").hidden = this.value !== "bienes"; });
+  fetch("herramientas/monotributo.json", {cache: "no-cache"}).then(function(r){ return r.json(); }).then(function(d){
+    DATOS = d; $("monoVig").textContent = "(valores desde el " + d.vigencia + ")";
+  }).catch(function(){ res.innerHTML = '<div class="alerta">No se pudo cargar el cuadro de categorías. Probá de nuevo en un rato.</div>'; });
+  $("mLimpiar").addEventListener("click", function(){ $("monoForm").reset(); $("mPreWrap").hidden = true; res.innerHTML = ""; });
+  $("mIng").addEventListener("keydown", function(e){ if (e.key === "Enter") $("mCalcular").click(); });
+  var botonSigue = '<button type="button" class="sigue" data-wa="monotributo">Consultar mi caso por WhatsApp →</button>';
+  $("mCalcular").addEventListener("click", function(){
+    if (!DATOS) return;
+    gcEvento("monotributo-calcular");
+    var act = $("mAct").value, ing = num($("mIng").value), sup = num($("mSup").value), ene = num($("mEne").value),
+        alq = num($("mAlq").value), pre = act === "bienes" ? num($("mPre").value) : 0, adh = parseInt($("mAdh").value, 10) || 0,
+        dep = $("mDep").checked, jub = $("mJub").checked, pob = $("mPob").checked;
+    if (isNaN(ing) || isNaN(sup) || isNaN(ene) || isNaN(alq) || isNaN(pre)) { res.innerHTML = '<div class="alerta"><b>Revisá los datos</b>Cargá solo números (por ejemplo 18500000 o 18.500.000,50).</div>'; return; }
+    if (ing <= 0) { res.innerHTML = '<div class="alerta"><b>Falta un dato</b>Cargá los ingresos brutos de los últimos 12 meses.</div>'; return; }
+    if (pob) sup = 0;
+    var cats = DATOS.categorias, ult = cats[cats.length - 1], excl = [];
+    if (ing > ult.ingresos) excl.push("los ingresos brutos superan el máximo del régimen (" + pesos(ult.ingresos) + ")");
+    if (sup > ult.superficie) excl.push("la superficie supera los " + miles(ult.superficie) + " m²");
+    if (ene > ult.energia) excl.push("la energía consumida supera los " + miles(ult.energia) + " kWh");
+    if (alq > ult.alquileres) excl.push("los alquileres superan el máximo (" + pesos(ult.alquileres) + ")");
+    if (pre > ult.precio_unitario) excl.push("el precio unitario de venta supera el máximo (" + pesos(ult.precio_unitario) + ")");
+    if (excl.length) { res.innerHTML = '<div class="alerta"><b>Con estos datos quedarías fuera del Monotributo</b>Porque ' + excl.join("; ") + '. En ese caso corresponde el Régimen General (IVA y Ganancias).</div>' + botonSigue; return; }
+    var cat = null, motivo = [];
+    for (var k = 0; k < cats.length; k++) { var c = cats[k]; if (ing <= c.ingresos && sup <= c.superficie && ene <= c.energia && alq <= c.alquileres) { cat = c; break; } }
+    var prev = cats[cats.indexOf(cat) - 1];
+    if (prev) {
+      if (ing > prev.ingresos) motivo.push("ingresos brutos");
+      if (sup > prev.superficie) motivo.push("superficie");
+      if (ene > prev.energia) motivo.push("energía eléctrica");
+      if (alq > prev.alquileres) motivo.push("alquileres");
+    }
+    var imp = act === "bienes" ? cat.imp_bienes : cat.imp_servicios, sipa = dep ? 0 : cat.sipa,
+        os = (dep || jub) ? 0 : cat.obra_social * (1 + adh), total = imp + sipa + os;
+    var filas = '<tr><td>Impuesto integrado (' + (act === "bienes" ? "venta de cosas muebles" : "servicios") + ')</td><td>' + pesos(imp) + '</td></tr>' +
+      '<tr><td>Aporte jubilatorio (SIPA)' + (dep ? " · no corresponde" : "") + '</td><td>' + pesos(sipa) + '</td></tr>' +
+      '<tr><td>Obra social' + ((dep || jub) ? " · no corresponde" : (adh ? " (titular + " + adh + " adherente" + (adh > 1 ? "s" : "") + ")" : "")) + '</td><td>' + pesos(os) + '</td></tr>' +
+      '<tr class="tot"><td>Total mensual</td><td>' + pesos(total) + '</td></tr>';
+    res.innerHTML = '<div class="cat"><div class="letra">' + cat.categoria + '</div><div class="cuota">Te corresponde la categoría ' + cat.categoria + '<b>' + pesos(total) + '</b>de cuota mensual</div></div>' +
+      '<table>' + filas + '</table>' +
+      '<p class="por">' + (motivo.length ? "Lo que te ubica en esta categoría: " + motivo.join(", ") + "." : "Todos tus datos entran en la primera categoría.") +
+      " Límites de la categoría " + cat.categoria + ": ingresos hasta " + pesos(cat.ingresos) + ", superficie hasta " + miles(cat.superficie) + " m², energía hasta " + miles(cat.energia) + " kWh y alquileres hasta " + pesos(cat.alquileres) + ".</p>" + botonSigue;
+  });
+
+  /* Guías: filtros y flechas */
+  var carril = $("gCarril"), cards = carril.querySelectorAll(".car"), grupos = ["Todas"];
+  cards.forEach(function(c){ var t = c.querySelector(".tag").textContent.trim(); if (grupos.indexOf(t) < 0) grupos.push(t); });
+  $("gChips").innerHTML = grupos.map(function(g, i){ return '<button type="button" aria-pressed="' + (i ? "false" : "true") + '">' + g + '</button>'; }).join("");
+  var chips = $("gChips").querySelectorAll("button");
+  chips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", x === ch ? "true" : "false"); });
+      var g = ch.textContent;
+      cards.forEach(function(c){ c.hidden = g !== "Todas" && c.querySelector(".tag").textContent.trim() !== g; });
+      carril.scrollTo({left: 0});
+    });
+  });
+  function mover(dir){ carril.scrollBy({left: dir * carril.clientWidth * 0.8, behavior: "smooth"}); }
+  $("gAnt").addEventListener("click", function(){ mover(-1); });
+  $("gSig").addEventListener("click", function(){ mover(1); });
+  carril.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
+
+  /* Novedades: 4 a la vista, el resto con un toque */
+  var news = document.querySelector("#noticias .news"), nMas = $("nMas");
+  if (news.querySelectorAll("a").length <= 4) nMas.hidden = true;
+  nMas.addEventListener("click", function(){
+    var todas = news.classList.toggle("todas");
+    nMas.textContent = todas ? "Ver menos" : "Ver más titulares"; nMas.setAttribute("aria-expanded", todas ? "true" : "false");
+  });
+
+  /* WhatsApp: elegir contador, con el tema de la consulta en el mensaje */
+  var wa = $("wa"), panel = $("waPanel"), waBtn = $("waBtn");
+  function texto(tema){ return encodeURIComponent("Hola, vengo de la página de SM Estudio Contable y quería hacer una consulta" + (tema ? " sobre " + tema : "") + "."); }
+  function abrirWa(si, tema){
+    if (si) {
+      $("waTema").innerHTML = tema ? "Consulta sobre <b>" + tema + "</b>. ¿Con quién querés hablar?" : "¿Con quién querés hablar?";
+      panel.querySelectorAll("a").forEach(function(a){ a.href = "https://wa.me/" + a.dataset.num + "?text=" + texto(tema); });
+    }
+    panel.hidden = !si; waBtn.setAttribute("aria-expanded", si ? "true" : "false");
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-wa]");
+    if (t) { e.stopPropagation(); abrirWa(t === waBtn ? panel.hidden : true, t.dataset.wa); return; }
+    if (!panel.hidden && !wa.contains(e.target)) abrirWa(false);
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrirWa(false); });
+  panel.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ gcEvento("whatsapp-" + (a.dataset.num.indexOf("4931490") > 0 ? "maria-belen" : "facundo")); abrirWa(false); }); });
+  document.querySelectorAll("[data-wa-dir]").forEach(function(a){
+    a.href = "https://wa.me/" + a.dataset.waDir + "?text=" + texto("");
+    a.addEventListener("click", function(){ gcEvento("whatsapp-" + (a.dataset.waDir.indexOf("4931490") > 0 ? "maria-belen" : "facundo")); });
+  });
+}
 </script>
+<!-- Contador de visitas (GoatCounter: sin cookies, sin datos personales) -->
 <script data-goatcounter="https://smestudiocontable.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
