@@ -25,6 +25,12 @@ NOMBRES = {                            # título en ARCA -> título en la págin
     "casas particulares": "Casas particulares",
 }
 SUBTITULO_AGRUPADO = {"casas particulares": "Aportes y contribuciones"}
+# Cambios de fecha dispuestos por ARCA que el XML puede tardar en reflejar.
+# (mes "MM/AAAA", palabra del título, terminación de CUIT, fecha vieja, fecha nueva)
+AJUSTES = [
+    # RG 5934/2026: IVA de CUIT 8 y 9 de diciembre 2026 pasa del 24 al 23.
+    ("12/2026", "iva", "8 y 9", "24/12", "23/12"),
+]
 
 
 def limpiar(t):
@@ -91,6 +97,9 @@ def armar(items):
                 for c, m in filas:
                     filas_txt.append((f"{etiqueta} · {c.lower()}" if etiqueta else c, f"{m[1]}/{m[2]}"))
         primera = min((m[3], m[2], m[1]) for _, _, fs in lista for _, m in fs)
+        for mes_aj, palabra, term, vieja, nueva in AJUSTES:
+            if palabra in nombre.lower() and vieja.split("/")[1] + "/" + str(primera[0]) == mes_aj:
+                filas_txt = [(a, nueva if a == term and b == vieja else b) for a, b in filas_txt]
         cuerpo = "".join(f"<tr><td>{html.escape(a)}</td><td>{b}</td></tr>" for a, b in filas_txt)
         tarjetas.append((primera, (
             f'        <article class="card venc"><h3>{html.escape(nombre)}</h3>'
