@@ -55,6 +55,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .top nav .pill{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 18px;background:none;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .top nav .pill:hover{background:rgba(201,162,75,.14);border-bottom-color:var(--gold)}
 
+/* Avisos por fecha */
+.aviso{background:var(--navy-2);color:#fff;border-bottom:1px solid rgba(201,162,75,.45)}
+.aviso .wrap{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:4px;padding-bottom:4px}
+.aviso p{font-size:15px;line-height:1.35}
+.aviso p b{color:var(--gold-soft);font-weight:600}
+.aviso .ver{background:none;border:0;color:var(--gold);font:inherit;font-size:15px;font-weight:600;padding:8px 0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.aviso .cerrar{background:none;border:0;color:#D5DCE8;font:inherit;font-size:20px;line-height:1;width:36px;height:36px;cursor:pointer;flex:none}
+@media (max-width:640px){.aviso .wrap{display:grid;grid-template-columns:1fr 32px;gap:0 8px;padding-top:9px;padding-bottom:5px;align-items:start}.aviso p{font-size:14.5px}.aviso .ver{grid-row:2;justify-self:start;font-size:14.5px;padding:6px 0}.aviso .cerrar{width:32px;height:28px}}
 /* Portada */
 .hero{background:var(--navy);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(201,162,75,.16);pointer-events:none}
@@ -314,7 +322,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .carril .car{flex-basis:72%}
   .flechas{display:none}
 }
-@media print{.wa,.barra,.top nav{display:none}}
+@media (max-width:380px){.top .wrap{padding-left:14px;padding-right:14px;gap:8px}.brand{gap:8px}.brand span{font-size:17px}.top nav .pill{padding:7px 12px;font-size:14px}}
+@media print{.wa,.barra,.top nav,.aviso{display:none}}
 </style>
 </head>
 <body>
@@ -336,6 +345,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </header>
 
 <main id="inicio">
+<script>
+/* Avisos: cada uno se muestra solo entre "desde" y "hasta", inclusive (hora argentina) */
+(function(){
+  var AVISOS = [
+    {desde:"2026-12-23", hasta:"2027-01-02", titulo:"¡Felices fiestas!", texto:"Gracias por acompañarnos este año. Nos vemos en 2027.", boton:"Escribinos", accion:'data-wa=""'},
+    {desde:"2027-01-18", hasta:"2027-02-05", titulo:"¿Te toca recategorizarte en el Monotributo?", texto:"Tenés tiempo hasta el 5 de febrero.", boton:"Simular mi categoría", accion:'data-ir="monotributo"'}
+  ];
+  var hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
+  var a = AVISOS.filter(function(x){ return hoy >= x.desde && hoy <= x.hasta; })[0];
+  if (!a) return;
+  document.currentScript.insertAdjacentHTML("beforebegin", '<aside class="aviso" aria-label="Aviso"><div class="wrap"><p><b>' + a.titulo + '</b> ' + a.texto + '</p><button type="button" class="ver" ' + a.accion + '>' + a.boton + '</button><button type="button" class="cerrar" aria-label="Cerrar aviso">×</button></div></aside>');
+  document.querySelector(".aviso .cerrar").onclick = function(){ document.querySelector(".aviso").remove(); };
+})();
+</script>
   <div class="hero">
     <div class="wrap">
       <div>
